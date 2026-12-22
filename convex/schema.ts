@@ -81,6 +81,7 @@ export default defineSchema({
     shipping: v.number(),
     tax: v.number(),
     total: v.number(),
+    discount: v.optional(v.number()),
     giftMessage: v.optional(v.string()),
     shippingMethod: v.optional(v.string()),
     paymentMethod: v.optional(v.string()),
@@ -121,7 +122,7 @@ export default defineSchema({
     productName: v.string(),
     label: v.string(),
     delta: v.number(),
-    kind: v.union(v.literal("restock"), v.literal("new")),
+    kind: v.union(v.literal("restock"), v.literal("new"), v.literal("sale")),
     staffName: v.string(),
   }),
 

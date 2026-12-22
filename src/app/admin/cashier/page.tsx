@@ -7,7 +7,8 @@ import type { Id } from "../../../../convex/_generated/dataModel";
 import { useAdminAuth } from "@/store/adminAuthStore";
 import { ImageUploadZone } from "@/components/ui/ImageUploadZone";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { PackagePlus, PackageCheck, Search, Plus } from "lucide-react";
+import { PackagePlus, PackageCheck, Search, Plus, ShoppingCart } from "lucide-react";
+import { PosTerminal } from "@/components/admin/PosTerminal";
 
 type Conc = "EDP" | "Parfum" | "Extrait" | "EDT";
 const CONCS: Conc[] = ["EDP", "EDT", "Parfum", "Extrait"];
@@ -24,7 +25,7 @@ export default function CashierDeskPage() {
   const addVariant = useMutation(api.staff.addVariant);
   const restock = useMutation(api.staff.restock);
 
-  const [tab, setTab] = useState<"restock" | "add">("restock");
+  const [tab, setTab] = useState<"pos" | "restock" | "add">("pos");
   const [toast, setToast] = useState("");
   const flash = (m: string) => { setToast(m); setTimeout(() => setToast(""), 3000); };
   const errMsg = (e: unknown) => (e instanceof Error ? e.message.replace(/^.*Error: /, "") : "Something went wrong");
@@ -85,7 +86,7 @@ export default function CashierDeskPage() {
     finally { setSaving(false); }
   }
 
-  const tabBtn = (t: "restock" | "add", label: string, Icon: React.ElementType) => (
+  const tabBtn = (t: "pos" | "restock" | "add", label: string, Icon: React.ElementType) => (
     <button
       onClick={() => setTab(t)}
       className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-body transition-all cursor-pointer ${tab === t ? "bg-gold text-noir" : "border border-gold/20 text-muted-text hover:text-bone"}`}
@@ -103,9 +104,11 @@ export default function CashierDeskPage() {
 
       {toast && <div className="fixed top-4 right-4 z-[60] px-4 py-2 rounded-lg bg-gold text-noir text-sm font-body shadow-xl">{toast}</div>}
 
-      <div className="flex gap-2">{tabBtn("restock", "Restock", PackageCheck)}{tabBtn("add", "Add perfume", PackagePlus)}</div>
+      <div className="flex gap-2">{tabBtn("pos", "POS", ShoppingCart)}{tabBtn("restock", "Restock", PackageCheck)}{tabBtn("add", "Add perfume", PackagePlus)}</div>
 
-      {tab === "restock" ? (
+      {tab === "pos" ? (
+        <PosTerminal staffName={staffName} />
+      ) : tab === "restock" ? (
         <>
           <div className="relative">
             <Search size={13} className="absolute left-3.5 top-3 text-muted-text pointer-events-none" />
@@ -222,7 +225,7 @@ export default function CashierDeskPage() {
           {(log ?? []).length === 0 && <li className="px-4 py-4 text-xs text-muted-text font-body">Nothing yet</li>}
           {(log ?? []).map((l) => (
             <li key={l._id} className="px-4 py-2.5 text-xs font-body text-bone/80 flex gap-2">
-              <span className="text-gold font-mono">{l.kind === "new" ? "NEW" : "+" + l.delta}</span>
+              <span className="text-gold font-mono">{l.kind === "new" ? "NEW" : l.kind === "sale" ? "SALE " + l.delta : "+" + l.delta}</span>
               <span className="flex-1">{l.productName} · {l.label}{l.kind === "new" ? ` (opening ${l.delta})` : ""}</span>
               <span className="text-muted-text">{l.staffName}</span>
             </li>
