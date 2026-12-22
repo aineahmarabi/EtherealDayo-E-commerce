@@ -212,8 +212,14 @@ body {
 @keyframes marquee-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
 .marquee-up   { animation: marquee-up   var(--marquee-dur, 120s) linear infinite; }
 .marquee-down { animation: marquee-down var(--marquee-dur, 120s) linear infinite; }
-.marquee-pause:hover .marquee-up,
-.marquee-pause:hover .marquee-down { animation-play-state: paused; }
+/* Pause on hover only for real mouse pointers: on touch screens :hover sticks
+   after a tap/scroll and would freeze the waterfall. */
+@media (hover: hover) and (pointer: fine) {
+  .marquee-pause:hover .marquee-up,
+  .marquee-pause:hover .marquee-down { animation-play-state: paused; }
+}
+/* Keep the tiles' own hover overlays from sticking on touch too */
+.marquee-pause { touch-action: pan-y; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-up, .marquee-down { animation: none; }
 }
