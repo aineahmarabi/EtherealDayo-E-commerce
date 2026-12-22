@@ -203,7 +203,6 @@ function ProductPicker({ onAdd }: { onAdd: (item: Omit<LineItem, "qty">) => void
 export default function CreateOrderPage() {
   const router = useRouter();
   const createOrder = useMutation(api.orders.create);
-  const customers = useQuery(api.customers.list);
 
   const [lineItems, setLineItems] = useState<LineItem[]>([]);
   const [submitting, setSubmitting] = useState(false);
@@ -218,17 +217,6 @@ export default function CreateOrderPage() {
   const [shipping, setShipping] = useState("0");
   const [giftMessage, setGiftMessage] = useState("");
   const [addAddress, setAddAddress] = useState(false);
-  const [customerQuery, setCustomerQuery] = useState("");
-  const [showCustomerDrop, setShowCustomerDrop] = useState(false);
-
-  // Filter existing customers for autocomplete
-  const filteredCustomers = useMemo(() => {
-    if (!customers || !customerQuery.trim()) return [];
-    return customers.filter(
-      c => c.name.toLowerCase().includes(customerQuery.toLowerCase()) ||
-        c.email.toLowerCase().includes(customerQuery.toLowerCase())
-    ).slice(0, 5);
-  }, [customers, customerQuery]);
 
   const subtotal = lineItems.reduce((s, i) => s + i.price * i.qty, 0);
   const shippingCost = Number(shipping);
@@ -252,13 +240,6 @@ export default function CreateOrderPage() {
       if (existing) return prev.map(i => i.variantId === item.variantId ? { ...i, qty: i.qty + 1 } : i);
       return [...prev, { ...item, qty: 1 }];
     });
-  };
-
-  const autofillCustomer = (c: typeof customers extends (infer T)[] | undefined ? T : never) => {
-    if (!c) return;
-    setCustomer({ name: (c as { name: string }).name, email: (c as { email: string }).email, phone: (c as { phone?: string }).phone ?? "" });
-    setCustomerQuery((c as { name: string }).name);
-    setShowCustomerDrop(false);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -363,36 +344,7 @@ export default function CreateOrderPage() {
           </SectionCard>
 
           {/* Customer */}
-          <SectionCard title="Customer" icon={User}>
-            <div className="relative">
-              <Search size={13} className="absolute left-3.5 top-3.5 text-muted-text pointer-events-none" />
-              <input
-                value={customerQuery}
-                onChange={e => { setCustomerQuery(e.target.value); setCustomer(prev => ({ ...prev, name: e.target.value })); setShowCustomerDrop(true); }}
-                onFocus={() => setShowCustomerDrop(true)}
-                placeholder="Search existing customer or type new name…"
-                className={inputCls + " pl-9"}
-              />
-              <AnimatePresence>
-                {showCustomerDrop && filteredCustomers.length > 0 && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                    className="absolute left-0 right-0 top-full mt-1 z-20 rounded-xl border border-gold/15 bg-noir/95 shadow-xl overflow-hidden"
-                  >
-                    {filteredCustomers.map(c => (
-                      <button key={c._id} type="button" onClick={() => autofillCustomer(c)}
-                        className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-purple-900/20 transition-colors text-left border-b border-gold/5 last:border-0">
-                        <div>
-                          <p className="text-sm text-bone font-body">{c.name}</p>
-                          <p className="text-[10px] text-muted-text">{c.email} · {c.totalOrders} orders · {formatPrice(c.totalSpent)} spent</p>
-                        </div>
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
+          <SectionCard title="Buyer details" icon={User}>
             <div className="grid sm:grid-cols-2 gap-3">
               <div className="flex flex-col gap-1.5">
                 <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">Full Name *</label>

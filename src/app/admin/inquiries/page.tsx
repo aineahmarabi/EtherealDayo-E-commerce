@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { api } from "../../../../convex/_generated/api";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { formatDate } from "@/lib/utils";
-import { CheckCircle, Circle, X, Mail } from "lucide-react";
+import { CheckCircle, Circle, X, Mail, Trash2 } from "lucide-react";
 
 export default function InquiriesPage() {
   const [filterUnread, setFilterUnread] = useState(false);
@@ -14,12 +14,20 @@ export default function InquiriesPage() {
 
   const inquiries = useQuery(api.inquiries.list, { unreadOnly: filterUnread });
   const markRead = useMutation(api.inquiries.markRead);
+  const removeInquiry = useMutation(api.inquiries.remove);
 
   const selectedInquiry = inquiries?.find((i) => i._id === selected);
 
   async function handleMarkRead(id: string) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     await markRead({ id: id as any });
+  }
+
+  async function handleDelete(id: string) {
+    if (!window.confirm("Delete this inquiry permanently?")) return;
+    if (selected === id) setSelected(null);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await removeInquiry({ id: id as any });
   }
 
   return (
@@ -73,6 +81,13 @@ export default function InquiriesPage() {
                   </div>
                   <p className="text-xs text-muted-text font-body mt-1 truncate">{inq.message}</p>
                 </div>
+                <button
+                  onClick={(e) => { e.stopPropagation(); handleDelete(inq._id); }}
+                  title="Delete inquiry"
+                  className="mt-0.5 flex-shrink-0 cursor-pointer text-muted-text hover:text-dusty-rose transition-colors"
+                >
+                  <Trash2 size={14} />
+                </button>
               </li>
             ))}
           </ul>
@@ -99,6 +114,12 @@ export default function InquiriesPage() {
                 >
                   <Mail size={12} /> Reply
                 </a>
+                <button
+                  onClick={() => handleDelete(selectedInquiry._id)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 border border-dusty-rose/30 rounded-lg text-xs text-dusty-rose hover:bg-dusty-rose/10 transition-colors font-body cursor-pointer"
+                >
+                  <Trash2 size={12} /> Delete
+                </button>
                 <button onClick={() => setSelected(null)} className="text-muted-text hover:text-bone transition-colors cursor-pointer"><X size={16} /></button>
               </div>
             </div>

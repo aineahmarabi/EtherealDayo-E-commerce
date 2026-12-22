@@ -37,3 +37,17 @@ export const unreadCount = query({
     return all.filter((i) => !i.read).length;
   },
 });
+
+export const remove = mutation({
+  args: { id: v.id("inquiries") },
+  handler: async (ctx, { id }) => {
+    await ctx.db.delete(id);
+  },
+});
+
+export const removeMany = mutation({
+  args: { ids: v.array(v.id("inquiries")) },
+  handler: async (ctx, { ids }) => {
+    for (const id of ids) await ctx.db.delete(id);
+  },
+});

@@ -7,8 +7,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   LayoutDashboard, ShoppingBag, Package, Archive,
-  Tag, Users, MessageSquare, Megaphone, FileText,
-  BarChart2, Settings, ChevronRight, Menu, X, LogOut
+  Tag, MessageSquare, Megaphone, FileText,
+  BarChart2, Settings, UserCog, Store, ChevronRight, Menu, X, LogOut
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAdminAuth } from "@/store/adminAuthStore";
@@ -29,22 +29,24 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/inventory", label: "Inventory", icon: Archive },
   { href: "/admin/brands", label: "Brands & Worlds", icon: Tag },
-  { href: "/admin/customers", label: "Customers", icon: Users },
   { href: "/admin/inquiries", label: "Inquiries", icon: MessageSquare },
   { href: "/admin/analytics", label: "Analytics", icon: BarChart2 },
+  { href: "/admin/staff", label: "Staff", icon: UserCog },
+  { href: "/admin/cashier", label: "Cashier Desk", icon: Store },
   { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { isAuthenticated, logout } = useAdminAuth();
+  const { isAuthenticated, logout, role, name } = useAdminAuth();
+  const isCashier = role === "cashier";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   // Real-time badge counts
-  const allOrders = useQuery(api.orders.list, { limit: 999 });
-  const allInquiries = useQuery(api.inquiries.list, { unreadOnly: false });
+  const allOrders = useQuery(api.orders.list, isCashier ? "skip" : { limit: 999 });
+  const allInquiries = useQuery(api.inquiries.list, isCashier ? "skip" : { unreadOnly: false });
   const orderCount = allOrders?.filter(o => o.status === "new").length ?? 0;
   const unreadInquiries = allInquiries?.filter(i => !i.read).length ?? 0;
 
@@ -68,13 +70,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     if (!isAuthenticated && !isLoginPage) {
       router.replace("/admin/login");
     }
-  }, [mounted, isAuthenticated, isLoginPage, router]);
+    // Cashiers may only use the Cashier Desk
+    if (isAuthenticated && isCashier && !isLoginPage && pathname !== "/admin/cashier") {
+      router.replace("/admin/cashier");
+    }
+  }, [mounted, isAuthenticated, isCashier, isLoginPage, pathname, router]);
 
   // Render login page without sidebar wrapper
   if (isLoginPage) return <>{children}</>;
 
   // While checking auth, show a subtle loader to avoid flash
-  if (!mounted || !isAuthenticated) {
+  if (!mounted || !isAuthenticated || (isCashier && pathname !== "/admin/cashier")) {
     return (
       <div className="min-h-dvh bg-noir flex items-center justify-center">
         <div className="flex gap-2">
@@ -124,7 +130,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
 
         <nav className="flex-1 overflow-y-auto py-4 px-3">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.filter((i) => (isCashier ? i.href === "/admin/cashier" : true)).map((item) => {
             const isActive = item.exact ? pathname === item.href : pathname.startsWith(item.href);
             const Icon = item.icon;
             const badge = item.href === "/admin/orders" ? orderCount
@@ -167,13 +173,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             className="flex items-center gap-2 px-2 py-1.5 text-xs text-muted-text hover:text-dusty-rose font-body transition-colors rounded-md hover:bg-bordeaux/10 cursor-pointer w-full text-left"
           >
             <LogOut size={13} />
-            Lock Admin
+            {isCashier ? `Sign out (${name})` : "Lock Admin"}
           </button>
         </div>
       </aside>
 
       <main className="flex-1 lg:ml-64 min-h-dvh bg-ink flex flex-col max-w-full">
-        <AdminTopBar onMenuClick={() => setMobileMenuOpen(true)} />
+        {isCashier ? (
+          <button onClick={() => setMobileMenuOpen(true)} className="lg:hidden p-3 text-muted-text self-start"><Menu size={18} /></button>
+        ) : (
+          <AdminTopBar onMenuClick={() => setMobileMenuOpen(true)} />
+        )}
 
         <motion.div
           key={pathname}

@@ -48,7 +48,6 @@ export function AdminTopBar({ onMenuClick }: AdminTopBarProps) {
     switch (type) {
       case "product": return <Package size={14} />;
       case "order": return <ShoppingBag size={14} />;
-      case "customer": return <User size={14} />;
       case "inquiry": return <MessageSquare size={14} />;
       case "brand": return <Tag size={14} />;
       default: return <Search size={14} />;

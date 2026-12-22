@@ -98,6 +98,7 @@ export default defineSchema({
     .index("by_email", ["customerEmail"])
     .index("by_status", ["status"]),
 
+  // Deprecated: the Customers section was removed. Kept so existing data still validates on deploy.
   customers: defineTable({
     name: v.string(),
     email: v.string(),
@@ -107,6 +108,22 @@ export default defineSchema({
     totalOrders: v.number(),
     totalSpent: v.number(),
   }).index("by_email", ["email"]),
+
+  staff: defineTable({
+    name: v.string(),
+    pin: v.string(),
+    role: v.literal("cashier"),
+    isActive: v.boolean(),
+  }).index("by_pin", ["pin"]),
+
+  stockLog: defineTable({
+    variantId: v.id("variants"),
+    productName: v.string(),
+    label: v.string(),
+    delta: v.number(),
+    kind: v.union(v.literal("restock"), v.literal("new")),
+    staffName: v.string(),
+  }),
 
   inquiries: defineTable({
     name: v.string(),

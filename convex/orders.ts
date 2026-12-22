@@ -90,28 +90,6 @@ export const create = mutation({
       }
     }
 
-    // Upsert customer record
-    const existing = await ctx.db
-      .query("customers")
-      .withIndex("by_email", (q) => q.eq("email", args.customerEmail))
-      .unique();
-    if (existing) {
-      await ctx.db.patch(existing._id, {
-        totalOrders: existing.totalOrders + 1,
-        totalSpent: existing.totalSpent + args.total,
-        name: args.customerName,
-      });
-    } else {
-      await ctx.db.insert("customers", {
-        name: args.customerName,
-        email: args.customerEmail,
-        phone: args.customerPhone,
-        tags: [],
-        totalOrders: 1,
-        totalSpent: args.total,
-      });
-    }
-
     return finalNumber;
   },
 });
@@ -340,30 +318,6 @@ export const bulkImport = mutation({
         await ctx.db.patch(existingOrder._id, order);
       } else {
         await ctx.db.insert("orders", order);
-        
-        // Also update or create customer ledger
-        const customer = await ctx.db
-          .query("customers")
-          .withIndex("by_email", (q) => q.eq("email", order.customerEmail))
-          .first();
-
-        if (customer) {
-          await ctx.db.patch(customer._id, {
-            totalOrders: customer.totalOrders + 1,
-            totalSpent: customer.totalSpent + order.total,
-            name: order.customerName,
-            phone: order.customerPhone || customer.phone,
-          });
-        } else {
-          await ctx.db.insert("customers", {
-            name: order.customerName,
-            email: order.customerEmail,
-            phone: order.customerPhone || undefined,
-            tags: ["Imported"],
-            totalOrders: 1,
-            totalSpent: order.total,
-          });
-        }
       }
     }
   },

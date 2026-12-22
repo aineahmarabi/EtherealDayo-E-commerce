@@ -8,12 +8,12 @@ import { useAdminAuth } from "@/store/adminAuthStore";
 import { motion, AnimatePresence } from "framer-motion";
 import { Delete } from "lucide-react";
 
-const KEYS = ["1","2","3","4","5","6","7","8","9","","0","⌫"];
+const KEYS = ["1","2","3","4","5","6","7","8","9","OK","0","⌫"];
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const { isAuthenticated, authenticate } = useAdminAuth();
-  const verifyPin = useMutation(api.settings.verifyPin);
+  const verifyPin = useMutation(api.staff.login);
 
   const [pin, setPin] = useState("");
   const [error, setError] = useState("");
@@ -21,19 +21,24 @@ export default function AdminLoginPage() {
   const [shake, setShake] = useState(false);
 
   // Already authed — go straight to admin
+  const role = useAdminAuth((s) => s.role);
   useEffect(() => {
-    if (isAuthenticated) router.replace("/admin");
-  }, [isAuthenticated, router]);
+    if (isAuthenticated) router.replace(role === "cashier" ? "/admin/cashier" : "/admin");
+  }, [isAuthenticated, role, router]);
 
   const submitPin = useCallback(async (submittedPin: string) => {
     if (submittedPin.length < 4) return;
-    setLoading(true);
+    // At 4 digits a miss is silent: the PIN may be 5 digits, so keep typing.
+    const isFinalLength = submittedPin.length >= 5;
+    if (isFinalLength) setLoading(true);
     setError("");
     try {
-      const valid = await verifyPin({ pin: submittedPin });
-      if (valid) {
-        authenticate();
-        router.replace("/admin");
+      const res = await verifyPin({ pin: submittedPin });
+      if (res) {
+        authenticate(res.role, res.name);
+        router.replace(res.role === "cashier" ? "/admin/cashier" : "/admin");
+      } else if (!isFinalLength) {
+        // keep the 4 digits on screen and let the user type the 5th
       } else {
         setShake(true);
         setError("Incorrect PIN. Try again.");
@@ -50,16 +55,21 @@ export default function AdminLoginPage() {
 
   const handleKey = useCallback((key: string) => {
     if (loading) return;
+    if (key !== "⌫" && key !== "OK" && pin.length >= 5) return;
     if (key === "⌫") {
       setPin((p) => p.slice(0, -1));
       setError("");
+      return;
+    }
+    if (key === "OK") {
+      if (pin.length >= 4) submitPin(pin);
       return;
     }
     if (!key) return;
     const next = pin + key;
     setPin(next);
     setError("");
-    if (next.length >= 5) {
+    if (next.length >= 4) {
       submitPin(next);
     }
   }, [pin, loading, submitPin]);
@@ -94,7 +104,7 @@ export default function AdminLoginPage() {
             Ethereal Dayo
           </span>
           <span className="text-[10px] tracking-[0.35em] uppercase text-gold font-body">
-            Admin Access
+            Admin &amp; Staff Access
           </span>
         </div>
 
@@ -148,7 +158,7 @@ export default function AdminLoginPage() {
                 disabled={loading}
                 className="h-14 rounded-2xl border border-gold/10 bg-white/[0.03] hover:bg-white/[0.07] hover:border-gold/30 transition-all duration-200 flex items-center justify-center text-bone font-display text-lg tracking-widest disabled:opacity-40 cursor-pointer"
               >
-                {key === "⌫" ? <Delete size={18} className="text-muted-text" /> : key}
+                {key === "⌫" ? <Delete size={18} className="text-muted-text" /> : key === "OK" ? <span className="text-sm text-gold">OK</span> : key}
               </motion.button>
             );
           })}
@@ -176,7 +186,7 @@ export default function AdminLoginPage() {
         </AnimatePresence>
 
         <p className="text-xs text-muted-text/40 font-body text-center">
-          Enter your admin PIN to continue
+          Enter your PIN to continue
         </p>
       </motion.div>
     </div>

@@ -10,7 +10,6 @@
 
 import type * as adminSearch from "../adminSearch.js";
 import type * as brands from "../brands.js";
-import type * as customers from "../customers.js";
 import type * as discountCodes from "../discountCodes.js";
 import type * as http from "../http.js";
 import type * as inquiries from "../inquiries.js";
@@ -20,6 +19,7 @@ import type * as products from "../products.js";
 import type * as search from "../search.js";
 import type * as settings from "../settings.js";
 import type * as shipping from "../shipping.js";
+import type * as staff from "../staff.js";
 import type * as uploads from "../uploads.js";
 import type * as variants from "../variants.js";
 
@@ -32,7 +32,6 @@ import type {
 declare const fullApi: ApiFromModules<{
   adminSearch: typeof adminSearch;
   brands: typeof brands;
-  customers: typeof customers;
   discountCodes: typeof discountCodes;
   http: typeof http;
   inquiries: typeof inquiries;
@@ -42,6 +41,7 @@ declare const fullApi: ApiFromModules<{
   search: typeof search;
   settings: typeof settings;
   shipping: typeof shipping;
+  staff: typeof staff;
   uploads: typeof uploads;
   variants: typeof variants;
 }>;

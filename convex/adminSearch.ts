@@ -3,7 +3,7 @@ import { v } from "convex/values";
 
 export type SearchResult = {
   id: string;
-  type: "product" | "order" | "customer" | "inquiry" | "brand";
+  type: "product" | "order" | "inquiry" | "brand";
   title: string;
   subtitle: string;
   href: string;
@@ -50,23 +50,6 @@ export const global = query({
           title: `Order ${o.number}`,
           subtitle: o.customerName,
           href: `/admin/orders`,
-        });
-      }
-    }
-
-    // Customers
-    const customers = await ctx.db.query("customers").collect();
-    for (const c of customers) {
-      if (
-        c.name.toLowerCase().includes(term) ||
-        c.email.toLowerCase().includes(term)
-      ) {
-        results.push({
-          id: c._id,
-          type: "customer",
-          title: c.name,
-          subtitle: c.email,
-          href: `/admin/customers`,
         });
       }
     }
@@ -126,7 +109,6 @@ export const global = query({
         brand: 1,
         product: 2,
         order: 3,
-        customer: 4,
         inquiry: 5,
       };
       if (typeWeight[a.type] !== typeWeight[b.type]) {
