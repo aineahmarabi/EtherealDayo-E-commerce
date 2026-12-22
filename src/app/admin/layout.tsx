@@ -178,7 +178,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
       </aside>
 
-      <main className="flex-1 lg:ml-64 min-h-dvh bg-ink flex flex-col max-w-full">
+      <main className="flex-1 min-w-0 lg:ml-64 min-h-dvh bg-ink flex flex-col max-w-full">
         {isCashier ? (
           <button onClick={() => setMobileMenuOpen(true)} className="lg:hidden p-3 text-muted-text self-start"><Menu size={18} /></button>
         ) : (

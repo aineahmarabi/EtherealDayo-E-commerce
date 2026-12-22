@@ -66,6 +66,7 @@ export function PosTerminal({ staffName }: { staffName: string }) {
   const [discVal, setDiscVal] = useState("");
   const [selling, setSelling] = useState(false);
   const [msg, setMsg] = useState("");
+  const [sheet, setSheet] = useState(false); // mobile: sale panel as full-screen sheet
   const [receipt, setReceipt] = useState<ReceiptData | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
 
@@ -159,6 +160,7 @@ export function PosTerminal({ staffName }: { staffName: string }) {
       };
       setReceipt(r);
       clearSale();
+      setSheet(false);
       searchRef.current?.focus();
     } catch (e) { flash(errMsg(e)); }
     finally { setSelling(false); }
@@ -171,11 +173,11 @@ export function PosTerminal({ staffName }: { staffName: string }) {
   }, [total]);
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 min-w-0 pb-24 lg:pb-0">
       {msg && <div className="fixed top-4 right-4 z-[60] px-4 py-2 rounded-lg bg-gold text-noir text-sm font-body shadow-xl">{msg}</div>}
 
       {/* Shift summary */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         {[
           ["Sales today", String(shift?.count ?? 0)],
           ["Takings", formatPrice(shift?.total ?? 0)],
@@ -190,9 +192,9 @@ export function PosTerminal({ staffName }: { staffName: string }) {
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-[1fr_360px] gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
         {/* Catalogue */}
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 min-w-0">
           <div className="relative">
             <ScanLine size={14} className="absolute left-3.5 top-3 text-gold pointer-events-none" />
             <input
@@ -263,7 +265,12 @@ export function PosTerminal({ staffName }: { staffName: string }) {
         </div>
 
         {/* Sale panel */}
-        <div className="p-5 rounded-xl border border-gold/15 bg-white/[0.02] flex flex-col gap-4 lg:sticky lg:top-4">
+        <div
+          className={`${sheet ? "fixed inset-0 z-[65] flex overflow-y-auto overscroll-contain bg-noir" : "hidden lg:flex"} flex-col gap-4 p-4 sm:p-5 border border-gold/15 min-w-0 lg:inset-auto lg:z-auto lg:overflow-visible lg:rounded-xl lg:bg-white/[0.02] lg:sticky lg:top-4`}
+        >
+          <button onClick={() => setSheet(false)} className="lg:hidden self-start flex items-center gap-1.5 text-xs text-gold font-body cursor-pointer py-1">
+            <X size={14} /> Back to catalogue
+          </button>
           <div className="flex items-center justify-between">
             <h2 className="font-display text-base text-bone flex items-center gap-2"><ShoppingCart size={15} className="text-gold" /> Current sale</h2>
             <div className="flex gap-3">
@@ -292,9 +299,9 @@ export function PosTerminal({ staffName }: { staffName: string }) {
                     <p className="text-bone truncate">{productMap[l.v.productId]?.name}</p>
                     <p className="text-muted-text font-mono">{l.v.size} {l.v.concentration} · {formatPrice(l.v.price)}</p>
                   </div>
-                  <button onClick={() => bump(l.id, -1)} className="w-6 h-6 rounded border border-gold/20 flex items-center justify-center text-bone/70 cursor-pointer"><Minus size={10} /></button>
+                  <button onClick={() => bump(l.id, -1)} className="w-8 h-8 sm:w-6 sm:h-6 rounded border border-gold/20 flex items-center justify-center text-bone/70 cursor-pointer"><Minus size={10} /></button>
                   <span className="w-5 text-center text-bone font-mono">{l.n}</span>
-                  <button onClick={() => bump(l.id, 1)} className="w-6 h-6 rounded border border-gold/20 flex items-center justify-center text-bone/70 cursor-pointer"><Plus size={10} /></button>
+                  <button onClick={() => bump(l.id, 1)} className="w-8 h-8 sm:w-6 sm:h-6 rounded border border-gold/20 flex items-center justify-center text-bone/70 cursor-pointer"><Plus size={10} /></button>
                   <button onClick={() => bump(l.id, -l.n)} className="text-muted-text hover:text-dusty-rose cursor-pointer"><X size={12} /></button>
                 </li>
               ))}
@@ -349,16 +356,27 @@ export function PosTerminal({ staffName }: { staffName: string }) {
             <input value={buyer} onChange={(e) => setBuyer(e.target.value)} className={inputCls} placeholder="Walk-in customer" />
           </div>
 
-          <button onClick={complete} disabled={!canSell} className="py-3 rounded-lg bg-gold text-noir text-sm font-body hover:opacity-90 disabled:opacity-40 cursor-pointer">
+          <button onClick={complete} disabled={!canSell} className="sticky bottom-2 lg:static py-3.5 lg:py-3 rounded-lg shadow-lg lg:shadow-none bg-gold text-noir text-sm font-body hover:opacity-90 disabled:opacity-40 cursor-pointer">
             {selling ? "Processing…" : `Charge ${formatPrice(total)}`}
           </button>
         </div>
       </div>
 
+      {/* Mobile: sticky sale bar */}
+      {lines.length > 0 && (
+        <button
+          onClick={() => setSheet(true)}
+          className="lg:hidden fixed bottom-0 inset-x-0 z-40 flex items-center justify-between gap-3 px-4 py-3.5 bg-gold text-noir font-body text-sm shadow-[0_-8px_24px_rgba(0,0,0,0.4)] cursor-pointer"
+        >
+          <span className="flex items-center gap-2"><ShoppingCart size={16} /> {lines.reduce((s, l) => s + l.n, 0)} item(s)</span>
+          <span className="font-semibold">Review &amp; charge · {formatPrice(total)}</span>
+        </button>
+      )}
+
       {/* Receipt dialog */}
       {receipt && (
-        <div className="fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setReceipt(null)}>
-          <div className="w-full max-w-sm rounded-2xl border border-gold/20 bg-noir p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4" onClick={() => setReceipt(null)}>
+          <div className="w-full sm:max-w-sm max-h-[90dvh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-gold/20 bg-noir p-5 sm:p-6 flex flex-col gap-4" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-2 text-gold font-display text-base"><Receipt size={16} /> Sale complete — {receipt.number}</div>
             <ul className="text-xs font-body text-bone/80 flex flex-col gap-1">
               {receipt.lines.map((l, i) => (

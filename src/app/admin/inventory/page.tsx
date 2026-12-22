@@ -36,8 +36,8 @@ export default function InventoryPage() {
             <table className="w-full text-sm font-body">
               <thead className="border-b border-gold/10 bg-bordeaux-deep/10">
                 <tr>
-                  {["Product", "Brand", "Size", "Conc.", "SKU", "Stock", "Adjust"].map((h) => (
-                    <th key={h} className="px-4 py-3 text-left text-[10px] tracking-widest uppercase text-muted-text whitespace-nowrap">{h}</th>
+                  {[["Product", ""], ["Brand", "hidden md:table-cell"], ["Size", "hidden sm:table-cell"], ["Conc.", "hidden sm:table-cell"], ["SKU", "hidden lg:table-cell"], ["Stock", ""], ["Adjust", ""]].map(([h, cls]) => (
+                    <th key={h} className={`px-3 sm:px-4 py-3 text-left text-[10px] tracking-widest uppercase text-muted-text whitespace-nowrap ${cls}`}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -47,28 +47,28 @@ export default function InventoryPage() {
                 const isLow = variant.stock <= 5;
                 return (
                   <tr key={variant._id} className="hover:bg-bordeaux-deep/10 transition-colors">
-                    <td className="px-4 py-3 text-bone">{product?.name ?? "—"}</td>
-                    <td className="px-4 py-3 text-muted-text text-xs">{product?.brandName ?? "—"}</td>
-                    <td className="px-4 py-3 text-bone/80">{variant.size}</td>
-                    <td className="px-4 py-3 text-bone/80">{variant.concentration}</td>
-                    <td className="px-4 py-3 text-muted-text text-xs font-mono">{variant.sku}</td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 sm:px-4 py-3 text-bone min-w-[140px]">{product?.name ?? "—"}<span className="sm:hidden block text-[10px] text-muted-text mt-0.5">{variant.size} · {variant.concentration}</span></td>
+                    <td className="hidden md:table-cell px-4 py-3 text-muted-text text-xs">{product?.brandName ?? "—"}</td>
+                    <td className="hidden sm:table-cell px-4 py-3 text-bone/80">{variant.size}</td>
+                    <td className="hidden sm:table-cell px-4 py-3 text-bone/80">{variant.concentration}</td>
+                    <td className="hidden lg:table-cell px-4 py-3 text-muted-text text-xs font-mono">{variant.sku}</td>
+                    <td className="px-3 sm:px-4 py-3">
                       <span className={`font-mono text-sm ${isLow ? "text-dusty-rose" : "text-bone"}`}>
                         {variant.stock}
                         {variant.stock <= 0 && <span className="ml-1 text-[10px] text-muted-text">(still sells)</span>}
                       </span>
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 sm:px-4 py-3">
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => adjustStock({ id: variant._id, delta: -1 })}
-                          className="w-6 h-6 rounded border border-gold/20 flex items-center justify-center text-bone/60 hover:text-bone hover:border-gold/40 transition-colors cursor-pointer"
+                          className="w-8 h-8 sm:w-6 sm:h-6 rounded border border-gold/20 flex items-center justify-center text-bone/60 hover:text-bone hover:border-gold/40 transition-colors cursor-pointer"
                         >
                           <Minus size={10} />
                         </button>
                         <button
                           onClick={() => adjustStock({ id: variant._id, delta: 1 })}
-                          className="w-6 h-6 rounded border border-gold/20 flex items-center justify-center text-bone/60 hover:text-bone hover:border-gold/40 transition-colors cursor-pointer"
+                          className="w-8 h-8 sm:w-6 sm:h-6 rounded border border-gold/20 flex items-center justify-center text-bone/60 hover:text-bone hover:border-gold/40 transition-colors cursor-pointer"
                         >
                           <Plus size={10} />
                         </button>

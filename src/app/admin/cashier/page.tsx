@@ -96,7 +96,7 @@ export default function CashierDeskPage() {
   );
 
   return (
-    <div className="flex flex-col gap-6 max-w-5xl">
+    <div className="flex flex-col gap-6 max-w-5xl min-w-0">
       <div>
         <h1 className="font-display text-2xl text-bone">Cashier Desk</h1>
         <p className="text-sm text-muted-text font-body mt-1">Signed in as {staffName}. Add new perfumes and restock existing ones.</p>
@@ -104,7 +104,7 @@ export default function CashierDeskPage() {
 
       {toast && <div className="fixed top-4 right-4 z-[60] px-4 py-2 rounded-lg bg-gold text-noir text-sm font-body shadow-xl">{toast}</div>}
 
-      <div className="flex gap-2">{tabBtn("pos", "POS", ShoppingCart)}{tabBtn("restock", "Restock", PackageCheck)}{tabBtn("add", "Add perfume", PackagePlus)}</div>
+      <div className="flex flex-wrap gap-2">{tabBtn("pos", "POS", ShoppingCart)}{tabBtn("restock", "Restock", PackageCheck)}{tabBtn("add", "Add perfume", PackagePlus)}</div>
 
       {tab === "pos" ? (
         <PosTerminal staffName={staffName} />

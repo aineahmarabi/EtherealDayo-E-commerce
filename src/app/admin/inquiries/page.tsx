@@ -32,7 +32,7 @@ export default function InquiriesPage() {
 
   return (
     <div className="flex flex-col gap-6 max-w-5xl">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="font-display text-2xl text-bone">Inquiries</h1>
         <div className="flex gap-2">
           <button
@@ -74,7 +74,7 @@ export default function InquiriesPage() {
                   {inq.read ? <CheckCircle size={14} className="text-muted-text/40" /> : <Circle size={14} className="text-gold" />}
                 </button>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
                     <p className={`text-sm ${inq.read ? "text-bone/70" : "text-bone"} font-body`}>{inq.name}</p>
                     <p className="text-xs text-muted-text font-body">{inq.email}</p>
                     <span className="ml-auto text-[10px] text-muted-text font-body">{formatDate(inq._creationTime)}</span>
@@ -102,8 +102,8 @@ export default function InquiriesPage() {
             exit={{ opacity: 0, y: 4 }}
             className="p-6 rounded-2xl border border-gold/15 bg-bordeaux-deep/10 flex flex-col gap-5"
           >
-            <div className="flex items-start justify-between">
-              <div>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0 break-words">
                 <h2 className="font-display text-base text-bone">Inquiry from {selectedInquiry.name}</h2>
                 <p className="text-sm text-muted-text font-body mt-1">{selectedInquiry.name} · {selectedInquiry.email}</p>
               </div>

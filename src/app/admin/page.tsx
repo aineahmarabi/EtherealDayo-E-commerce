@@ -218,7 +218,7 @@ export default function AdminDashboard() {
                 <thead className="border-b border-gold/10 bg-bordeaux-deep/10">
                   <tr>
                     <th className="px-4 py-3 text-left text-[10px] tracking-widest uppercase text-muted-text">Order</th>
-                    <th className="px-4 py-3 text-left text-[10px] tracking-widest uppercase text-muted-text">Customer</th>
+                    <th className="hidden sm:table-cell px-4 py-3 text-left text-[10px] tracking-widest uppercase text-muted-text">Customer</th>
                     <th className="px-4 py-3 text-right text-[10px] tracking-widest uppercase text-muted-text">Total</th>
                     <th className="px-4 py-3 text-right text-[10px] tracking-widest uppercase text-muted-text">Status</th>
                   </tr>
@@ -226,11 +226,11 @@ export default function AdminDashboard() {
                 <tbody className="divide-y divide-gold/5">
                   {recentOrders.map((order) => (
                     <tr key={order._id} className="hover:bg-bordeaux-deep/10 transition-colors">
-                      <td className="px-4 py-3 text-gold">{order.number}</td>
-                      <td className="px-4 py-3 text-bone/70 truncate max-w-[120px]">{order.customerName}</td>
-                      <td className="px-4 py-3 text-right text-bone">{formatKES(order.total)}</td>
-                      <td className="px-4 py-3 text-right">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider ${
+                      <td className="px-3 sm:px-4 py-3 text-gold whitespace-nowrap">{order.number}</td>
+                      <td className="hidden sm:table-cell px-4 py-3 text-bone/70 truncate max-w-[120px]">{order.customerName}</td>
+                      <td className="px-3 sm:px-4 py-3 text-right text-bone whitespace-nowrap">{formatKES(order.total)}</td>
+                      <td className="px-3 sm:px-4 py-3 text-right">
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider whitespace-nowrap ${
                           order.status === "new" ? "bg-gold/10 text-gold" :
                           order.status === "fulfilled" ? "bg-green-900/30 text-green-400" :
                           "bg-bordeaux/20 text-dusty-rose"
