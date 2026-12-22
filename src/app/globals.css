@@ -67,6 +67,11 @@ html {
   overflow-x: clip;
 }
 
+/* Admin + cashier: scale all rem-based type and spacing up 12.5% for readability */
+html:has(.admin-root) {
+  font-size: 112.5%;
+}
+
 body {
   background-color: var(--ink);
   color: var(--bone);

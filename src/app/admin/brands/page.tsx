@@ -87,19 +87,19 @@ export default function BrandsPage() {
           <div className="grid sm:grid-cols-2 gap-5">
             <div className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[10px] tracking-widest uppercase text-muted-text font-body">House Name *</label>
+                <label className="text-[0.75rem] tracking-widest uppercase text-muted-text font-body">House Name *</label>
                 <input value={name} onChange={e => setName(e.target.value)} required placeholder="e.g. Maison Noir"
                   className="px-3 py-2.5 text-sm bg-noir border border-gold/15 rounded-lg text-bone font-body placeholder:text-muted-text focus:border-gold/40 focus:outline-none transition-colors" />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[10px] tracking-widest uppercase text-muted-text font-body">Description</label>
+                <label className="text-[0.75rem] tracking-widest uppercase text-muted-text font-body">Description</label>
                 <textarea value={description} onChange={e => setDescription(e.target.value)} rows={3} placeholder="Brief description of this house…"
                   className="px-3 py-2.5 text-sm bg-noir border border-gold/15 rounded-lg text-bone font-body placeholder:text-muted-text focus:border-gold/40 focus:outline-none transition-colors resize-none" />
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] tracking-widest uppercase text-muted-text font-body">Brand Logo</label>
+              <label className="text-[0.75rem] tracking-widest uppercase text-muted-text font-body">Brand Logo</label>
               {logoUrl ? (
                 <div className="relative group w-32 h-32 rounded-xl border border-gold/20 overflow-hidden bg-noir/50">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -118,7 +118,7 @@ export default function BrandsPage() {
                     <UploadCloud size={16} />
                   </div>
                   <div className="text-center font-body">
-                    <p className="text-[12px] text-bone">{uploading ? "Uploading..." : "Add logo"}</p>
+                    <p className="text-[0.875rem] text-bone">{uploading ? "Uploading..." : "Add logo"}</p>
                   </div>
                 </div>
               )}

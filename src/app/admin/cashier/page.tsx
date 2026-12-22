@@ -13,7 +13,7 @@ import { PosTerminal } from "@/components/admin/PosTerminal";
 type Conc = "EDP" | "Parfum" | "Extrait" | "EDT";
 const CONCS: Conc[] = ["EDP", "EDT", "Parfum", "Extrait"];
 const inputCls = "w-full bg-noir border border-gold/15 rounded-lg px-3 py-2 text-sm text-bone focus:border-gold/40 focus:outline-none transition-colors";
-const labelCls = "text-[10px] text-muted-text uppercase tracking-widest font-body";
+const labelCls = "text-[0.75rem] text-muted-text uppercase tracking-widest font-body";
 
 export default function CashierDeskPage() {
   const staffName = useAdminAuth((s) => s.name) || "Staff";
@@ -127,7 +127,7 @@ export default function CashierDeskPage() {
                     <li key={v._id} className="flex flex-wrap items-center gap-3 px-4 py-3">
                       <div className="flex-1 min-w-[180px]">
                         <p className="text-sm text-bone font-body">{p?.name ?? "—"} <span className="text-muted-text text-xs">· {p?.brandName}</span></p>
-                        <p className="text-[10px] text-muted-text font-mono">{v.size} {v.concentration} · {v.sku}</p>
+                        <p className="text-[0.75rem] text-muted-text font-mono">{v.size} {v.concentration} · {v.sku}</p>
                       </div>
                       <span className={`font-mono text-sm w-16 text-right ${v.stock <= 5 ? "text-dusty-rose" : "text-bone"}`}>{v.stock} in stock</span>
                       <input

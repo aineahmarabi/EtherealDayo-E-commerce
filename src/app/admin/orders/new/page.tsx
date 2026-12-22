@@ -160,7 +160,7 @@ function ProductPicker({ onAdd }: { onAdd: (item: Omit<LineItem, "qty">) => void
                 )}
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-bone font-body truncate">{product.name}</p>
-                  <p className="text-[10px] text-muted-text">{product.brandName} · {product.family}</p>
+                  <p className="text-[0.75rem] text-muted-text">{product.brandName} · {product.family}</p>
                 </div>
               </button>
             ))}
@@ -170,7 +170,7 @@ function ProductPicker({ onAdd }: { onAdd: (item: Omit<LineItem, "qty">) => void
 
       {selectedProduct && variantsForProduct.length > 0 && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col gap-2">
-          <p className="text-[10px] text-muted-text uppercase tracking-widest font-body">Select Size / Variant</p>
+          <p className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">Select Size / Variant</p>
           <div className="flex flex-wrap gap-2">
             {variantsForProduct.map(v => (
               <button
@@ -180,7 +180,7 @@ function ProductPicker({ onAdd }: { onAdd: (item: Omit<LineItem, "qty">) => void
                 className="px-4 py-2 rounded-lg border border-gold/20 text-muted-text hover:border-gold/40 hover:text-bone hover:bg-gold/5 text-xs font-body transition-all"
               >
                 {v.size} {v.concentration} · {formatPrice(v.price)}
-                <span className={`ml-2 text-[9px] ${v.stock <= 5 ? "text-red-400" : "text-green-500"}`}>
+                <span className={`ml-2 text-[0.6875rem] ${v.stock <= 5 ? "text-red-400" : "text-green-500"}`}>
                   ({v.stock} left)
                 </span>
               </button>
@@ -317,12 +317,12 @@ export default function CreateOrderPage() {
 
             {lineItems.length > 0 && (
               <div className="flex flex-col gap-2 mt-2">
-                <p className="text-[10px] text-muted-text uppercase tracking-widest font-body">Order Line Items</p>
+                <p className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">Order Line Items</p>
                 {lineItems.map(item => (
                   <div key={item.variantId} className="flex items-center gap-3 p-3 rounded-xl bg-purple-950/20 border border-purple-800/30">
                     <div className="flex-1 min-w-0">
                       <p className="text-sm text-bone font-body font-medium truncate">{item.productName}</p>
-                      <p className="text-[10px] text-muted-text">{item.size} · {item.concentration}</p>
+                      <p className="text-[0.75rem] text-muted-text">{item.size} · {item.concentration}</p>
                     </div>
                     <div className="flex items-center gap-2">
                       <button type="button" onClick={() => adjustQty(item.variantId, -1)} className="p-1 rounded-md border border-gold/20 text-muted-text hover:text-bone hover:border-gold/40 transition-colors">
@@ -347,15 +347,15 @@ export default function CreateOrderPage() {
           <SectionCard title="Buyer details" icon={User}>
             <div className="grid sm:grid-cols-2 gap-3">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">Full Name *</label>
+                <label className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">Full Name *</label>
                 <input required value={customer.name} onChange={e => setCustomer(p => ({ ...p, name: e.target.value }))} className={inputCls} placeholder="Amani Ochieng" />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">Email *</label>
+                <label className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">Email *</label>
                 <input required type="email" value={customer.email} onChange={e => setCustomer(p => ({ ...p, email: e.target.value }))} className={inputCls} placeholder="amani.ochieng@gmail.com" />
               </div>
               <div className="flex flex-col gap-1.5 sm:col-span-2">
-                <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">Phone (optional)</label>
+                <label className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">Phone (optional)</label>
                 <input value={customer.phone} onChange={e => setCustomer(p => ({ ...p, phone: e.target.value }))} className={inputCls} placeholder="+254 712 345 678" />
               </div>
             </div>
@@ -374,27 +374,27 @@ export default function CreateOrderPage() {
                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
                   <div className="grid sm:grid-cols-2 gap-3 pt-2">
                     <div className="sm:col-span-2 flex flex-col gap-1.5">
-                      <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">Street Line 1</label>
+                      <label className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">Street Line 1</label>
                       <input value={address.line1} onChange={e => setAddress(p => ({ ...p, line1: e.target.value }))} className={inputCls} placeholder="123 Kimathi Street" />
                     </div>
                     <div className="sm:col-span-2 flex flex-col gap-1.5">
-                      <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">Apartment, suite, etc.</label>
+                      <label className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">Apartment, suite, etc.</label>
                       <input value={address.line2} onChange={e => setAddress(p => ({ ...p, line2: e.target.value }))} className={inputCls} placeholder="Apt 4B" />
                     </div>
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">City</label>
+                      <label className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">City</label>
                       <input value={address.city} onChange={e => setAddress(p => ({ ...p, city: e.target.value }))} className={inputCls} placeholder="Nairobi" />
                     </div>
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">State / Region</label>
+                      <label className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">State / Region</label>
                       <input value={address.state} onChange={e => setAddress(p => ({ ...p, state: e.target.value }))} className={inputCls} placeholder="Nairobi County" />
                     </div>
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">Postal Code</label>
+                      <label className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">Postal Code</label>
                       <input value={address.zip} onChange={e => setAddress(p => ({ ...p, zip: e.target.value }))} className={inputCls} placeholder="00100" />
                     </div>
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">Country</label>
+                      <label className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">Country</label>
                       <input value={address.country} onChange={e => setAddress(p => ({ ...p, country: e.target.value }))} className={inputCls} placeholder="Kenya" />
                     </div>
                   </div>
@@ -406,7 +406,7 @@ export default function CreateOrderPage() {
           {/* Gift Message */}
           <SectionCard title="Notes &amp; Gift Message" icon={ShoppingBag}>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">Gift Message (optional)</label>
+              <label className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">Gift Message (optional)</label>
               <textarea
                 value={giftMessage}
                 onChange={e => setGiftMessage(e.target.value)}
@@ -446,7 +446,7 @@ export default function CreateOrderPage() {
               {/* Shipping & Tax inputs */}
               <div className="border-t border-gold/10 pt-4 flex flex-col gap-3">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">Shipping (KES)</label>
+                  <label className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">Shipping (KES)</label>
                   <input type="number" min="0" value={shipping} onChange={e => setShipping(e.target.value)} className={inputCls + " text-xs py-2"} />
                 </div>
               </div>
@@ -475,7 +475,7 @@ export default function CreateOrderPage() {
                 {submitting ? "Creating Order…" : "Confirm Order"}
               </button>
 
-              <p className="text-[10px] text-muted-text text-center font-body">This will decrement stock and create a customer record automatically.</p>
+              <p className="text-[0.75rem] text-muted-text text-center font-body">This will decrement stock and create a customer record automatically.</p>
             </div>
           </div>
         </div>

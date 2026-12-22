@@ -64,13 +64,13 @@ function StatItem({
   return (
     <div className={`flex flex-col gap-2 flex-1 ${className}`}>
       <div className="inline-block border-b border-dashed border-gold/30 pb-0.5 max-w-max">
-        <span className="text-[13px] font-medium text-bone font-body">{label}</span>
+        <span className="text-[0.9375rem] font-medium text-bone font-body">{label}</span>
       </div>
       <div className="flex items-end gap-3 h-7">
         {loading ? (
           <Skeleton className="h-6 w-16" />
         ) : (
-          <div className="flex items-end gap-2 text-[15px] text-bone font-body font-medium">
+          <div className="flex items-end gap-2 text-[1.0625rem] text-bone font-body font-medium">
             {value ?? "—"} <span className="text-muted-text font-normal">—</span>
           </div>
         )}
@@ -217,10 +217,10 @@ export default function AdminDashboard() {
               <table className="w-full text-sm font-body">
                 <thead className="border-b border-gold/10 bg-bordeaux-deep/10">
                   <tr>
-                    <th className="px-4 py-3 text-left text-[10px] tracking-widest uppercase text-muted-text">Order</th>
-                    <th className="hidden sm:table-cell px-4 py-3 text-left text-[10px] tracking-widest uppercase text-muted-text">Customer</th>
-                    <th className="px-4 py-3 text-right text-[10px] tracking-widest uppercase text-muted-text">Total</th>
-                    <th className="px-4 py-3 text-right text-[10px] tracking-widest uppercase text-muted-text">Status</th>
+                    <th className="px-4 py-3 text-left text-[0.75rem] tracking-widest uppercase text-muted-text">Order</th>
+                    <th className="hidden sm:table-cell px-4 py-3 text-left text-[0.75rem] tracking-widest uppercase text-muted-text">Customer</th>
+                    <th className="px-4 py-3 text-right text-[0.75rem] tracking-widest uppercase text-muted-text">Total</th>
+                    <th className="px-4 py-3 text-right text-[0.75rem] tracking-widest uppercase text-muted-text">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gold/5">
@@ -230,7 +230,7 @@ export default function AdminDashboard() {
                       <td className="hidden sm:table-cell px-4 py-3 text-bone/70 truncate max-w-[120px]">{order.customerName}</td>
                       <td className="px-3 sm:px-4 py-3 text-right text-bone whitespace-nowrap">{formatKES(order.total)}</td>
                       <td className="px-3 sm:px-4 py-3 text-right">
-                        <span className={`px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider whitespace-nowrap ${
+                        <span className={`px-2 py-0.5 rounded-full text-[0.75rem] uppercase tracking-wider whitespace-nowrap ${
                           order.status === "new" ? "bg-gold/10 text-gold" :
                           order.status === "fulfilled" ? "bg-green-900/30 text-green-400" :
                           "bg-bordeaux/20 text-dusty-rose"

@@ -66,7 +66,7 @@ export default function AnalyticsPage() {
         ].map(({ label, value, icon: Icon }) => (
           <div key={label} className="flex flex-col gap-3 p-6 rounded-2xl border border-gold/10 bg-bordeaux-deep/10">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] tracking-widest uppercase text-muted-text font-body">{label}</span>
+              <span className="text-[0.75rem] tracking-widest uppercase text-muted-text font-body">{label}</span>
               <Icon size={14} className="text-gold" />
             </div>
             {metrics === undefined ? (
@@ -84,7 +84,7 @@ export default function AnalyticsPage() {
           <div className="flex items-center gap-2">
             <Search size={14} className="text-muted-text" />
             <h2 className="font-display text-base text-bone">Zero-Result Searches</h2>
-            <span className="text-[10px] text-muted-text font-body ml-auto">Terms with no results</span>
+            <span className="text-[0.75rem] text-muted-text font-body ml-auto">Terms with no results</span>
           </div>
           <div className="rounded-2xl border border-gold/10 overflow-hidden">
             {searchMisses === undefined ? (
@@ -95,8 +95,8 @@ export default function AnalyticsPage() {
               <table className="w-full text-sm font-body">
                 <thead className="border-b border-gold/10 bg-bordeaux-deep/10">
                   <tr>
-                    <th className="px-4 py-3 text-left text-[10px] tracking-widest uppercase text-muted-text">Term</th>
-                    <th className="px-4 py-3 text-right text-[10px] tracking-widest uppercase text-muted-text">Count</th>
+                    <th className="px-4 py-3 text-left text-[0.75rem] tracking-widest uppercase text-muted-text">Term</th>
+                    <th className="px-4 py-3 text-right text-[0.75rem] tracking-widest uppercase text-muted-text">Count</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gold/5">
@@ -117,7 +117,7 @@ export default function AnalyticsPage() {
           <div className="flex items-center gap-2">
             <FileText size={14} className="text-muted-text" />
             <h2 className="font-display text-base text-bone">Top Pages</h2>
-            <span className="text-[10px] text-muted-text font-body ml-auto">Most visited URLs</span>
+            <span className="text-[0.75rem] text-muted-text font-body ml-auto">Most visited URLs</span>
           </div>
           <div className="rounded-2xl border border-gold/10 overflow-hidden">
             {pageViews === undefined ? (
@@ -128,8 +128,8 @@ export default function AnalyticsPage() {
               <table className="w-full text-sm font-body">
                 <thead className="border-b border-gold/10 bg-bordeaux-deep/10">
                   <tr>
-                    <th className="px-4 py-3 text-left text-[10px] tracking-widest uppercase text-muted-text">Path</th>
-                    <th className="px-4 py-3 text-right text-[10px] tracking-widest uppercase text-muted-text">Views</th>
+                    <th className="px-4 py-3 text-left text-[0.75rem] tracking-widest uppercase text-muted-text">Path</th>
+                    <th className="px-4 py-3 text-right text-[0.75rem] tracking-widest uppercase text-muted-text">Views</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gold/5">

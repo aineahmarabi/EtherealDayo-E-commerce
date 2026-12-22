@@ -19,7 +19,7 @@ type ReceiptData = {
 
 const MAX_PERCENT = 30; // keep in sync with convex/staff.ts
 const inputCls = "w-full bg-noir border border-gold/15 rounded-lg px-3 py-2 text-sm text-bone focus:border-gold/40 focus:outline-none transition-colors";
-const labelCls = "text-[10px] text-muted-text uppercase tracking-widest font-body";
+const labelCls = "text-[0.75rem] text-muted-text uppercase tracking-widest font-body";
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
 
@@ -205,7 +205,7 @@ export function PosTerminal({ staffName }: { staffName: string }) {
           </div>
           <div className="flex gap-2 overflow-x-auto pb-1">
             {brandNames.map((b) => (
-              <button key={b} onClick={() => setBrand(b)} className={`shrink-0 px-3 py-1.5 rounded-full text-[11px] font-body cursor-pointer ${brand === b ? "bg-gold text-noir" : "border border-gold/20 text-muted-text hover:text-bone"}`}>{b}</button>
+              <button key={b} onClick={() => setBrand(b)} className={`shrink-0 px-3 py-1.5 rounded-full text-[0.8125rem] font-body cursor-pointer ${brand === b ? "bg-gold text-noir" : "border border-gold/20 text-muted-text hover:text-bone"}`}>{b}</button>
             ))}
           </div>
           <div className="rounded-2xl border border-gold/10 overflow-hidden">
@@ -225,9 +225,9 @@ export function PosTerminal({ staffName }: { staffName: string }) {
                         className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-bordeaux-deep/10 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors">
                         <div className="flex-1 min-w-0">
                           <p className="text-sm text-bone font-body truncate">{p?.name ?? "—"} <span className="text-muted-text text-xs">· {p?.brandName}</span></p>
-                          <p className="text-[10px] text-muted-text font-mono">{v.size} {v.concentration} · {out ? "Out of stock" : `${v.stock} in stock`}</p>
+                          <p className="text-[0.75rem] text-muted-text font-mono">{v.size} {v.concentration} · {out ? "Out of stock" : `${v.stock} in stock`}</p>
                         </div>
-                        {inCart > 0 && <span className="text-[10px] px-2 py-0.5 rounded-full bg-gold/20 text-gold font-mono">×{inCart}</span>}
+                        {inCart > 0 && <span className="text-[0.75rem] px-2 py-0.5 rounded-full bg-gold/20 text-gold font-mono">×{inCart}</span>}
                         <span className="text-sm text-gold font-mono">{formatPrice(v.price)}</span>
                         <Plus size={14} className="text-gold" />
                       </button>
@@ -282,7 +282,7 @@ export function PosTerminal({ staffName }: { staffName: string }) {
           {held.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {held.map((h, i) => (
-                <button key={h.id} onClick={() => recall(h)} className="flex items-center gap-1 px-2.5 py-1 rounded-full border border-gold/30 text-[11px] text-gold font-body cursor-pointer">
+                <button key={h.id} onClick={() => recall(h)} className="flex items-center gap-1 px-2.5 py-1 rounded-full border border-gold/30 text-[0.8125rem] text-gold font-body cursor-pointer">
                   <Play size={10} /> Held #{i + 1} ({Object.values(h.cart).reduce((a, b) => a + b, 0)})
                 </button>
               ))}
@@ -323,7 +323,7 @@ export function PosTerminal({ staffName }: { staffName: string }) {
             <div className="flex justify-between text-muted-text"><span>Subtotal</span><span className="font-mono">{formatPrice(subtotal)}</span></div>
             {discount > 0 && !discountTooHigh && <div className="flex justify-between text-gold"><span>Discount</span><span className="font-mono">-{formatPrice(discount)}</span></div>}
             <div className="flex justify-between items-center mt-1">
-              <span className="text-muted-text uppercase tracking-widest text-[10px]">Total</span>
+              <span className="text-muted-text uppercase tracking-widest text-[0.75rem]">Total</span>
               <span className="font-display text-xl text-bone">{formatPrice(total)}</span>
             </div>
           </div>
@@ -340,7 +340,7 @@ export function PosTerminal({ staffName }: { staffName: string }) {
               <input type="number" min={0} inputMode="decimal" value={tendered} onChange={(e) => setTendered(e.target.value)} className={inputCls} />
               <div className="flex flex-wrap gap-1.5">
                 {quickCash.map((n) => (
-                  <button key={n} onClick={() => setTendered(String(n))} className="px-2.5 py-1 rounded-md border border-gold/20 text-[11px] text-bone/80 hover:border-gold/50 font-mono cursor-pointer">{n === total ? "Exact" : formatPrice(n)}</button>
+                  <button key={n} onClick={() => setTendered(String(n))} className="px-2.5 py-1 rounded-md border border-gold/20 text-[0.8125rem] text-bone/80 hover:border-gold/50 font-mono cursor-pointer">{n === total ? "Exact" : formatPrice(n)}</button>
                 ))}
               </div>
               {tendered !== "" && (

@@ -213,18 +213,18 @@ export default function NewProductPage() {
           {/* Title & Description */}
           <div className={cardCls}>
             <div className="flex flex-col gap-1.5">
-              <label className="text-[13px] text-bone font-body">Title</label>
+              <label className="text-[0.9375rem] text-bone font-body">Title</label>
               <input required name="name" value={form.name} onChange={handleChange} className={inputCls} placeholder="e.g. Baccarat Rouge 540" />
             </div>
             <div className="flex flex-col gap-1.5 mt-2">
-              <label className="text-[13px] text-bone font-body">Description</label>
+              <label className="text-[0.9375rem] text-bone font-body">Description</label>
               <textarea name="story" value={form.story} onChange={handleChange} rows={8} className={inputCls + " resize-y leading-relaxed"} placeholder="Write a compelling story for this fragrance..." />
             </div>
           </div>
 
           {/* Media */}
           <div className={cardCls}>
-            <h2 className="text-[15px] text-bone font-medium">Media</h2>
+            <h2 className="text-[1.0625rem] text-bone font-medium">Media</h2>
             <ImageUploadZone
               images={uploadedUrls}
               onChange={setUploadedUrls}
@@ -233,28 +233,28 @@ export default function NewProductPage() {
 
           {/* Category (Fragrance Profile) */}
           <div className={cardCls}>
-            <h2 className="text-[15px] text-bone font-medium">Category</h2>
+            <h2 className="text-[1.0625rem] text-bone font-medium">Category</h2>
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] text-muted-text font-body">Olfactive Family</label>
+                <label className="text-[0.9375rem] text-muted-text font-body">Olfactive Family</label>
                 <input name="family" value={form.family} onChange={handleChange} className={inputCls} placeholder="e.g. Amber Floral" />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] text-muted-text font-body">Perfumer</label>
+                <label className="text-[0.9375rem] text-muted-text font-body">Perfumer</label>
                 <input name="perfumer" value={form.perfumer} onChange={handleChange} className={inputCls} placeholder="e.g. Francis Kurkdjian" />
               </div>
             </div>
             <div className="grid sm:grid-cols-3 gap-4 mt-2">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] text-muted-text font-body">Top Notes</label>
+                <label className="text-[0.9375rem] text-muted-text font-body">Top Notes</label>
                 <input name="notesTop" value={form.notesTop} onChange={handleChange} className={inputCls} placeholder="Saffron..." />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] text-muted-text font-body">Heart Notes</label>
+                <label className="text-[0.9375rem] text-muted-text font-body">Heart Notes</label>
                 <input name="notesHeart" value={form.notesHeart} onChange={handleChange} className={inputCls} placeholder="Amberwood..." />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] text-muted-text font-body">Base Notes</label>
+                <label className="text-[0.9375rem] text-muted-text font-body">Base Notes</label>
                 <input name="notesBase" value={form.notesBase} onChange={handleChange} className={inputCls} placeholder="Fir Resin..." />
               </div>
             </div>
@@ -263,17 +263,17 @@ export default function NewProductPage() {
           {/* Pricing */}
           {!hasOptions && (
             <div className={cardCls}>
-              <h2 className="text-[15px] text-bone font-medium">Pricing</h2>
+              <h2 className="text-[1.0625rem] text-bone font-medium">Pricing</h2>
               <div className="grid grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] text-bone font-body">Price</label>
+                  <label className="text-[0.9375rem] text-bone font-body">Price</label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-text text-sm">KES</span>
                     <input type="number" name="price" value={form.price} onChange={handleChange} className={inputCls + " pl-12"} placeholder="0.00" />
                   </div>
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] text-bone font-body">Compare-at price</label>
+                  <label className="text-[0.9375rem] text-bone font-body">Compare-at price</label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-text text-sm">KES</span>
                     <input type="number" name="compareAtPrice" value={form.compareAtPrice} onChange={handleChange} className={inputCls + " pl-12"} placeholder="0.00" />
@@ -282,7 +282,7 @@ export default function NewProductPage() {
               </div>
               <div className="pt-4 border-t border-gold/10 grid grid-cols-2 gap-4 items-center">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] text-bone font-body">Cost per item</label>
+                  <label className="text-[0.9375rem] text-bone font-body">Cost per item</label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-text text-sm">KES</span>
                     <input type="number" name="costPerItem" value={form.costPerItem} onChange={handleChange} className={inputCls + " pl-12"} placeholder="0.00" />
@@ -290,7 +290,7 @@ export default function NewProductPage() {
                 </div>
                 <label className="flex items-center gap-2 cursor-pointer mt-6">
                   <input type="checkbox" name="chargeTax" checked={form.chargeTax} onChange={handleChange} className="w-4 h-4 accent-gold" />
-                  <span className="text-[13px] text-bone font-body">Charge tax on this product</span>
+                  <span className="text-[0.9375rem] text-bone font-body">Charge tax on this product</span>
                 </label>
               </div>
             </div>
@@ -299,30 +299,30 @@ export default function NewProductPage() {
           {/* Inventory */}
           {!hasOptions && (
             <div className={cardCls}>
-              <h2 className="text-[15px] text-bone font-medium">Inventory</h2>
+              <h2 className="text-[1.0625rem] text-bone font-medium">Inventory</h2>
               <label className="flex items-center gap-2 cursor-pointer mb-2">
                 <input type="checkbox" name="trackQuantity" checked={form.trackQuantity} onChange={handleChange} className="w-4 h-4 accent-gold" />
-                <span className="text-[13px] text-bone font-body">Track quantity</span>
+                <span className="text-[0.9375rem] text-bone font-body">Track quantity</span>
               </label>
               <div className="grid grid-cols-2 gap-4 border-b border-gold/10 pb-4">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] text-bone font-body">Quantity</label>
+                  <label className="text-[0.9375rem] text-bone font-body">Quantity</label>
                   <input type="number" name="stock" value={form.stock} onChange={handleChange} className={inputCls} placeholder="0" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4 mt-2">
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] text-bone font-body">SKU (Stock Keeping Unit)</label>
+                  <label className="text-[0.9375rem] text-bone font-body">SKU (Stock Keeping Unit)</label>
                   <input name="sku" value={form.sku} onChange={handleChange} className={inputCls} />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-[13px] text-bone font-body">Barcode (ISBN, UPC, GTIN, etc.)</label>
+                  <label className="text-[0.9375rem] text-bone font-body">Barcode (ISBN, UPC, GTIN, etc.)</label>
                   <input name="barcode" value={form.barcode} onChange={handleChange} className={inputCls} />
                 </div>
               </div>
               <label className="flex items-center gap-2 cursor-pointer mt-2">
                 <input type="checkbox" name="sellOutOfStock" checked={form.sellOutOfStock} onChange={handleChange} className="w-4 h-4 accent-gold" />
-                <span className="text-[13px] text-bone font-body">Continue selling when out of stock</span>
+                <span className="text-[0.9375rem] text-bone font-body">Continue selling when out of stock</span>
               </label>
             </div>
           )}
@@ -330,15 +330,15 @@ export default function NewProductPage() {
           {/* Shipping */}
           {!hasOptions && (
             <div className={cardCls}>
-              <h2 className="text-[15px] text-bone font-medium">Shipping</h2>
+              <h2 className="text-[1.0625rem] text-bone font-medium">Shipping</h2>
               <label className="flex items-center gap-2 cursor-pointer mb-2">
                 <input type="checkbox" name="isPhysical" checked={form.isPhysical} onChange={handleChange} className="w-4 h-4 accent-gold" />
-                <span className="text-[13px] text-bone font-body">This is a physical product</span>
+                <span className="text-[0.9375rem] text-bone font-body">This is a physical product</span>
               </label>
               {form.isPhysical && (
                 <div className="grid grid-cols-2 gap-4 mt-2">
                   <div className="flex flex-col gap-1.5">
-                    <label className="text-[13px] text-bone font-body">Weight</label>
+                    <label className="text-[0.9375rem] text-bone font-body">Weight</label>
                     <div className="flex gap-2">
                       <input type="number" step="0.1" name="weight" value={form.weight} onChange={handleChange} className={inputCls} placeholder="0.0" />
                       <select name="weightUnit" value={form.weightUnit} onChange={handleChange} className={selectCls + " w-24"}>
@@ -354,10 +354,10 @@ export default function NewProductPage() {
 
           {/* Variants */}
           <div className={cardCls}>
-            <h2 className="text-[15px] text-bone font-medium">Variants</h2>
+            <h2 className="text-[1.0625rem] text-bone font-medium">Variants</h2>
             <label className="flex items-center gap-2 cursor-pointer">
               <input type="checkbox" checked={hasOptions} onChange={(e) => setHasOptions(e.target.checked)} className="w-4 h-4 accent-gold" />
-              <span className="text-[13px] text-bone font-body">This product has options, like size or concentration</span>
+              <span className="text-[0.9375rem] text-bone font-body">This product has options, like size or concentration</span>
             </label>
             
             {hasOptions && (
@@ -365,11 +365,11 @@ export default function NewProductPage() {
                 {variants.map((v, i) => (
                   <div key={v.id} className="grid grid-cols-12 gap-2 items-end">
                     <div className="col-span-3 flex flex-col gap-1">
-                      <label className="text-[10px] uppercase tracking-wider text-muted-text">Size</label>
+                      <label className="text-[0.75rem] uppercase tracking-wider text-muted-text">Size</label>
                       <input value={v.size} onChange={e => handleVariantChange(v.id, "size", e.target.value)} className={inputCls} placeholder="50ml" />
                     </div>
                     <div className="col-span-3 flex flex-col gap-1">
-                      <label className="text-[10px] uppercase tracking-wider text-muted-text">Concentration</label>
+                      <label className="text-[0.75rem] uppercase tracking-wider text-muted-text">Concentration</label>
                       <select value={v.concentration} onChange={e => handleVariantChange(v.id, "concentration", e.target.value)} className={selectCls}>
                         <option value="EDP">EDP</option>
                         <option value="Parfum">Parfum</option>
@@ -378,15 +378,15 @@ export default function NewProductPage() {
                       </select>
                     </div>
                     <div className="col-span-2 flex flex-col gap-1">
-                      <label className="text-[10px] uppercase tracking-wider text-muted-text">Price</label>
+                      <label className="text-[0.75rem] uppercase tracking-wider text-muted-text">Price</label>
                       <input type="number" value={v.price} onChange={e => handleVariantChange(v.id, "price", e.target.value)} className={inputCls} placeholder="0" />
                     </div>
                     <div className="col-span-2 flex flex-col gap-1">
-                      <label className="text-[10px] uppercase tracking-wider text-muted-text">Stock</label>
+                      <label className="text-[0.75rem] uppercase tracking-wider text-muted-text">Stock</label>
                       <input type="number" value={v.stock} onChange={e => handleVariantChange(v.id, "stock", e.target.value)} className={inputCls} placeholder="0" />
                     </div>
                     <div className="col-span-1 flex flex-col gap-1">
-                      <label className="text-[10px] uppercase tracking-wider text-muted-text">SKU</label>
+                      <label className="text-[0.75rem] uppercase tracking-wider text-muted-text">SKU</label>
                       <input value={v.sku} onChange={e => handleVariantChange(v.id, "sku", e.target.value)} className={inputCls} />
                     </div>
                     <div className="col-span-1 pb-2 flex justify-end">
@@ -396,7 +396,7 @@ export default function NewProductPage() {
                     </div>
                   </div>
                 ))}
-                <button type="button" onClick={addVariant} className="flex items-center gap-2 text-[13px] text-purple-400 hover:text-purple-300 mr-auto mt-2 font-body">
+                <button type="button" onClick={addVariant} className="flex items-center gap-2 text-[0.9375rem] text-purple-400 hover:text-purple-300 mr-auto mt-2 font-body">
                   <Plus size={14} /> Add another option
                 </button>
               </div>
@@ -405,8 +405,8 @@ export default function NewProductPage() {
 
           {/* Search Engine Listing */}
           <div className={cardCls}>
-            <h2 className="text-[15px] text-bone font-medium">Search engine listing</h2>
-            <p className="text-[13px] text-muted-text font-body">Add a title and description to see how this product might appear in a search engine listing</p>
+            <h2 className="text-[1.0625rem] text-bone font-medium">Search engine listing</h2>
+            <p className="text-[0.9375rem] text-muted-text font-body">Add a title and description to see how this product might appear in a search engine listing</p>
           </div>
 
         </div>
@@ -416,14 +416,14 @@ export default function NewProductPage() {
           
           {/* Status */}
           <div className={cardCls}>
-            <h2 className="text-[15px] text-bone font-medium">Status</h2>
+            <h2 className="text-[1.0625rem] text-bone font-medium">Status</h2>
             <select name="status" value={form.status} onChange={handleChange} className={selectCls}>
               <option value="active">Active</option>
               <option value="draft">Draft</option>
             </select>
             <div className="mt-2 pt-4 border-t border-gold/10">
-              <h3 className="text-[13px] text-bone font-body mb-2">Publishing</h3>
-              <p className="text-[13px] text-muted-text font-body flex items-center gap-2">
+              <h3 className="text-[0.9375rem] text-bone font-body mb-2">Publishing</h3>
+              <p className="text-[0.9375rem] text-muted-text font-body flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-green-500" />
                 Online Store
               </p>
@@ -432,10 +432,10 @@ export default function NewProductPage() {
 
           {/* Product Organization */}
           <div className={cardCls}>
-            <h2 className="text-[15px] text-bone font-medium">Product organization</h2>
+            <h2 className="text-[1.0625rem] text-bone font-medium">Product organization</h2>
             
             <div className="flex flex-col gap-1.5 mt-2">
-              <label className="text-[13px] text-muted-text font-body">Type</label>
+              <label className="text-[0.9375rem] text-muted-text font-body">Type</label>
               <select name="audience" value={form.audience} onChange={handleChange} className={selectCls}>
                 <option value="unisex">Unisex</option>
                 <option value="her">For Her</option>
@@ -445,11 +445,11 @@ export default function NewProductPage() {
 
             <div className="flex flex-col gap-1.5 mt-2">
               <div className="flex items-center justify-between">
-                <label className="text-[13px] text-muted-text font-body">Vendor (Brand) *</label>
+                <label className="text-[0.9375rem] text-muted-text font-body">Vendor (Brand) *</label>
                 <button
                   type="button"
                   onClick={() => setShowBrandModal(!showBrandModal)}
-                  className="flex items-center gap-1 text-[11px] text-purple-400 hover:text-purple-300 font-body transition-colors"
+                  className="flex items-center gap-1 text-[0.8125rem] text-purple-400 hover:text-purple-300 font-body transition-colors"
                 >
                   <PlusCircle size={13} />
                   Add Brand
@@ -486,22 +486,22 @@ export default function NewProductPage() {
             </div>
 
             <div className="flex flex-col gap-1.5 mt-2">
-              <label className="text-[13px] text-muted-text font-body">Collections</label>
+              <label className="text-[0.9375rem] text-muted-text font-body">Collections</label>
               <input disabled className={inputCls + " opacity-50"} placeholder="Search collections" />
             </div>
 
             <div className="flex flex-col gap-1.5 mt-2 pt-4 border-t border-gold/10">
-              <label className="text-[13px] text-muted-text font-body">Tags</label>
+              <label className="text-[0.9375rem] text-muted-text font-body">Tags</label>
               <label className="flex items-center gap-2 cursor-pointer mt-1">
                 <input type="checkbox" name="isBestseller" checked={form.isBestseller} onChange={handleChange} className="w-4 h-4 accent-gold" />
-                <span className="text-[13px] text-bone font-body">Bestseller</span>
+                <span className="text-[0.9375rem] text-bone font-body">Bestseller</span>
               </label>
             </div>
           </div>
 
           {/* Theme template */}
           <div className={cardCls}>
-            <h2 className="text-[15px] text-bone font-medium">Theme template</h2>
+            <h2 className="text-[1.0625rem] text-bone font-medium">Theme template</h2>
             <select disabled className={selectCls + " opacity-80"}>
               <option>Default product</option>
             </select>
@@ -509,18 +509,18 @@ export default function NewProductPage() {
           
           {/* Performance Specs */}
           <div className={cardCls}>
-            <h2 className="text-[15px] text-bone font-medium">Performance (1-5)</h2>
+            <h2 className="text-[1.0625rem] text-bone font-medium">Performance (1-5)</h2>
             <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] text-muted-text font-body">Sillage</label>
+                <label className="text-[0.9375rem] text-muted-text font-body">Sillage</label>
                 <input type="number" min="1" max="5" name="sillage" value={form.sillage} onChange={handleChange} className={inputCls} />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] text-muted-text font-body">Longevity</label>
+                <label className="text-[0.9375rem] text-muted-text font-body">Longevity</label>
                 <input type="number" min="1" max="5" name="longevity" value={form.longevity} onChange={handleChange} className={inputCls} />
               </div>
               <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] text-muted-text font-body">Intensity</label>
+                <label className="text-[0.9375rem] text-muted-text font-body">Intensity</label>
                 <input type="number" min="1" max="5" name="intensity" value={form.intensity} onChange={handleChange} className={inputCls} />
               </div>
             </div>

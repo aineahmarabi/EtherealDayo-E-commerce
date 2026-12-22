@@ -228,14 +228,14 @@ export default function OrdersPage() {
               <thead className="border-b border-gold/10 bg-bordeaux-deep/10">
                 <tr>
                   {["Order #", "Date", "Customer", "Items", "Total", "Channel", "Status", ""].map((h) => (
-                    <th key={h} className="px-4 py-3 text-left text-[10px] tracking-widest uppercase text-muted-text whitespace-nowrap">{h}</th>
+                    <th key={h} className="px-4 py-3 text-left text-[0.75rem] tracking-widest uppercase text-muted-text whitespace-nowrap">{h}</th>
                   ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-gold/5">
                 {filtered.length === 0 ? (
                   <tr><td colSpan={8} className="px-4 py-12 text-center text-muted-text">No orders found</td></tr>
-                ) : filtered.map((order) => (
+                ) : filtered.flatMap((order) => [
                   <tr
                     key={order._id}
                     className={`hover:bg-bordeaux-deep/10 transition-colors cursor-pointer ${selected === order._id ? "bg-purple-900/10" : ""}`}
@@ -250,43 +250,37 @@ export default function OrdersPage() {
                     <td className="px-4 py-3 text-bone/70">{order.lineItems.length}</td>
                     <td className="px-4 py-3 text-bone font-medium">{formatPrice(order.total)}</td>
                     <td className="px-4 py-3">
-                      <span className={`text-[9px] tracking-wider uppercase px-2 py-0.5 rounded-full ${order.channel === "manual" ? "bg-violet-900/30 text-violet-400" : "bg-bordeaux-deep/30 text-muted-text"}`}>
+                      <span className={`text-[0.6875rem] tracking-wider uppercase px-2 py-0.5 rounded-full ${order.channel === "manual" ? "bg-violet-900/30 text-violet-400" : "bg-bordeaux-deep/30 text-muted-text"}`}>
                         {order.channel}
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wide ${statusColor(order.status)}`}>
+                      <span className={`px-2 py-0.5 rounded-full text-[0.75rem] uppercase tracking-wide ${statusColor(order.status)}`}>
                         {order.status}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-right">
                       <ChevronRight size={14} className={`transition-transform text-muted-text ${selected === order._id ? "rotate-90 text-gold" : ""}`} />
                     </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </div>
-
-      {/* Order Detail Slide-down Panel */}
-      <AnimatePresence>
-        {selectedOrder && (
+                  </tr>,
+                  selected === order._id && selectedOrder ? (
+                    <tr key={order._id + "-detail"} className="bg-purple-950/10">
+                      <td colSpan={8} className="p-3 sm:p-4">
+                        <div className="sticky left-0 w-[min(100%,calc(100vw-3.5rem))]">
           <motion.div
             key={selectedOrder._id}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
+            exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.25 }}
-            className="rounded-2xl border border-purple-700/30 bg-purple-950/20 backdrop-blur-sm overflow-hidden"
+            className="rounded-xl border border-purple-700/30 bg-purple-950/30 overflow-hidden"
           >
             <div className="flex items-center justify-between px-6 py-4 border-b border-purple-700/20 bg-purple-950/20">
               <div className="flex items-center gap-3">
                 <span className="font-display text-lg text-bone">Order {selectedOrder.number}</span>
-                <span className={`px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider ${statusColor(selectedOrder.status)}`}>{selectedOrder.status}</span>
+                <span className={`px-2.5 py-0.5 rounded-full text-[0.75rem] uppercase tracking-wider ${statusColor(selectedOrder.status)}`}>{selectedOrder.status}</span>
                 {selectedOrder.channel === "manual" && (
-                  <span className="text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-violet-900/30 text-violet-400">Manual</span>
+                  <span className="text-[0.6875rem] uppercase tracking-widest px-2 py-0.5 rounded-full bg-violet-900/30 text-violet-400">Manual</span>
                 )}
               </div>
               <div className="flex items-center gap-2">
@@ -298,13 +292,13 @@ export default function OrdersPage() {
             <div className="grid lg:grid-cols-3 gap-0 divide-y lg:divide-y-0 lg:divide-x divide-purple-700/20">
               {/* Customer */}
               <div className="p-6 flex flex-col gap-3">
-                <div className="flex items-center gap-2 mb-1"><User size={13} className="text-purple-400" /><span className="text-[10px] uppercase tracking-widest text-muted-text font-body">Customer</span></div>
+                <div className="flex items-center gap-2 mb-1"><User size={13} className="text-purple-400" /><span className="text-[0.75rem] uppercase tracking-widest text-muted-text font-body">Customer</span></div>
                 <p className="text-bone font-body font-medium">{selectedOrder.customerName}</p>
                 <p className="text-muted-text text-xs">{selectedOrder.customerEmail}</p>
                 {selectedOrder.customerPhone && <p className="text-muted-text text-xs">{selectedOrder.customerPhone}</p>}
                 {selectedOrder.shippingAddress && (
                   <div className="mt-2 pt-2 border-t border-purple-700/20">
-                    <div className="flex items-center gap-2 mb-1"><MapPin size={13} className="text-purple-400" /><span className="text-[10px] uppercase tracking-widest text-muted-text font-body">Shipping</span></div>
+                    <div className="flex items-center gap-2 mb-1"><MapPin size={13} className="text-purple-400" /><span className="text-[0.75rem] uppercase tracking-widest text-muted-text font-body">Shipping</span></div>
                     <p className="text-bone text-xs">{selectedOrder.shippingAddress.line1}</p>
                     {selectedOrder.shippingAddress.line2 && <p className="text-muted-text text-xs">{selectedOrder.shippingAddress.line2}</p>}
                     <p className="text-muted-text text-xs">{selectedOrder.shippingAddress.city}, {selectedOrder.shippingAddress.state} {selectedOrder.shippingAddress.zip}</p>
@@ -313,7 +307,7 @@ export default function OrdersPage() {
                 )}
                 {selectedOrder.giftMessage && (
                   <div className="mt-2 pt-2 border-t border-purple-700/20">
-                    <p className="text-[10px] uppercase tracking-widest text-muted-text font-body mb-1">Gift Message</p>
+                    <p className="text-[0.75rem] uppercase tracking-widest text-muted-text font-body mb-1">Gift Message</p>
                     <p className="text-bone/70 text-xs italic">&ldquo;{selectedOrder.giftMessage}&rdquo;</p>
                   </div>
                 )}
@@ -321,17 +315,17 @@ export default function OrdersPage() {
 
               {/* Line Items */}
               <div className="p-6 flex flex-col gap-3">
-                <div className="flex items-center gap-2 mb-1"><Package size={13} className="text-purple-400" /><span className="text-[10px] uppercase tracking-widest text-muted-text font-body">Line Items</span></div>
+                <div className="flex items-center gap-2 mb-1"><Package size={13} className="text-purple-400" /><span className="text-[0.75rem] uppercase tracking-widest text-muted-text font-body">Line Items</span></div>
                 <div className="flex flex-col gap-2">
                   {selectedOrder.lineItems.map((item, i) => (
                     <div key={i} className="flex items-start gap-2 py-2 border-b border-purple-700/10 last:border-0">
                       <div className="flex-1">
                         <p className="text-sm text-bone font-body">{item.productName}</p>
-                        <p className="text-[10px] text-muted-text">{item.size} · {item.concentration}</p>
+                        <p className="text-[0.75rem] text-muted-text">{item.size} · {item.concentration}</p>
                       </div>
                       <div className="text-right">
                         <p className="text-gold text-xs">{formatPrice(item.price * item.qty)}</p>
-                        <p className="text-muted-text text-[10px]">×{item.qty} @ {formatPrice(item.price)}</p>
+                        <p className="text-muted-text text-[0.75rem]">×{item.qty} @ {formatPrice(item.price)}</p>
                       </div>
                     </div>
                   ))}
@@ -347,9 +341,9 @@ export default function OrdersPage() {
                 <div className="pt-3 border-t border-purple-700/20 flex flex-col gap-1 text-xs font-body mt-1">
                   <div className="flex items-center gap-2 mb-1">
                     <CreditCard size={13} className="text-purple-400" />
-                    <span className="text-[10px] uppercase tracking-widest text-muted-text font-body">Payment</span>
+                    <span className="text-[0.75rem] uppercase tracking-widest text-muted-text font-body">Payment</span>
                   </div>
-                  <p className="text-bone uppercase tracking-widest text-[10px]">
+                  <p className="text-bone uppercase tracking-widest text-[0.75rem]">
                     {selectedOrder.paymentMethod === 'cod' ? 'Cash on Delivery' : selectedOrder.paymentMethod === 'card' ? 'Card / Mobile Money' : 'Not specified'}
                   </p>
                 </div>
@@ -357,7 +351,7 @@ export default function OrdersPage() {
 
               {/* Status */}
               <div className="p-6 flex flex-col gap-4">
-                <p className="text-[10px] uppercase tracking-widest text-muted-text font-body">Update Status</p>
+                <p className="text-[0.75rem] uppercase tracking-widest text-muted-text font-body">Update Status</p>
                 <div className="flex flex-col gap-2">
                   {(["new", "dispatched", "fulfilled", "refunded", "cancelled"] as const).map((s) => {
                     const isActive = selectedOrder.status === s;
@@ -371,14 +365,14 @@ export default function OrdersPage() {
                       >
                         <span className={`w-2 h-2 rounded-full flex-shrink-0 ${dotColor}`} />
                         {s}
-                        {isActive && <span className="ml-auto text-[9px] text-purple-400">Current</span>}
+                        {isActive && <span className="ml-auto text-[0.6875rem] text-purple-400">Current</span>}
                       </button>
                     );
                   })}
                 </div>
                 <div className="pt-4 border-t border-purple-700/20">
-                  <p className="text-[10px] uppercase tracking-widest text-muted-text font-body mb-2">Order ID</p>
-                  <p className="text-[10px] text-muted-text font-mono break-all mb-4">{selectedOrder._id}</p>
+                  <p className="text-[0.75rem] uppercase tracking-widest text-muted-text font-body mb-2">Order ID</p>
+                  <p className="text-[0.75rem] text-muted-text font-mono break-all mb-4">{selectedOrder._id}</p>
 
                   {deletePromptFor !== selectedOrder._id ? (
                     <button
@@ -428,8 +422,17 @@ export default function OrdersPage() {
               </div>
             </div>
           </motion.div>
+                        </div>
+                      </td>
+                    </tr>
+                  ) : null,
+                ])}
+              </tbody>
+            </table>
+          </div>
         )}
-      </AnimatePresence>
+      </div>
+
     </div>
   );
 }

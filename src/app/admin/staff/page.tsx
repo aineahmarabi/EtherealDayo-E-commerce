@@ -53,11 +53,11 @@ export default function StaffPage() {
         <h2 className="font-display text-base text-bone flex items-center gap-2"><UserPlus size={15} className="text-gold" /> Add cashier</h2>
         <div className="grid sm:grid-cols-2 gap-3">
           <div className="flex flex-col gap-1.5">
-            <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">Name</label>
+            <label className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">Name</label>
             <input required value={name} onChange={(e) => setName(e.target.value)} className={inputCls} placeholder="Wanjiru Kamau" />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label className="text-[10px] text-muted-text uppercase tracking-widest font-body">PIN (4–5 digits)</label>
+            <label className="text-[0.75rem] text-muted-text uppercase tracking-widest font-body">PIN (4–5 digits)</label>
             <input
               required inputMode="numeric" pattern="\d{4,5}" minLength={4} maxLength={5} value={pin}
               onChange={(e) => setPin(e.target.value.replace(/\D/g, ""))}
@@ -82,7 +82,7 @@ export default function StaffPage() {
               <li key={m._id} className="flex items-center gap-4 px-4 py-3">
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-bone font-body">{m.name}</p>
-                  <p className="text-[10px] text-muted-text font-body uppercase tracking-widest">
+                  <p className="text-[0.75rem] text-muted-text font-body uppercase tracking-widest">
                     Cashier · PIN <span className="font-mono">{m.pin}</span> · {m.isActive ? "Active" : "Disabled"}
                   </p>
                 </div>

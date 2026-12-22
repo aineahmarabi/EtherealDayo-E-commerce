@@ -77,7 +77,7 @@ export default function InquiriesPage() {
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5">
                     <p className={`text-sm ${inq.read ? "text-bone/70" : "text-bone"} font-body`}>{inq.name}</p>
                     <p className="text-xs text-muted-text font-body">{inq.email}</p>
-                    <span className="ml-auto text-[10px] text-muted-text font-body">{formatDate(inq._creationTime)}</span>
+                    <span className="ml-auto text-[0.75rem] text-muted-text font-body">{formatDate(inq._creationTime)}</span>
                   </div>
                   <p className="text-xs text-muted-text font-body mt-1 truncate">{inq.message}</p>
                 </div>
@@ -126,7 +126,7 @@ export default function InquiriesPage() {
             <div className="text-sm text-bone/80 font-body leading-relaxed whitespace-pre-wrap border-t border-gold/10 pt-5">
               {selectedInquiry.message}
             </div>
-            <p className="text-[10px] text-muted-text font-body">{formatDate(selectedInquiry._creationTime)}</p>
+            <p className="text-[0.75rem] text-muted-text font-body">{formatDate(selectedInquiry._creationTime)}</p>
           </motion.div>
         )}
       </AnimatePresence>

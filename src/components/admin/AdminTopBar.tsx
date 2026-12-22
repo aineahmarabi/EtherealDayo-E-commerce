@@ -99,7 +99,7 @@ export function AdminTopBar({ onMenuClick }: AdminTopBarProps) {
             >
               {searchResults.length > 0 ? (
                 <div className="max-h-96 overflow-y-auto py-2">
-                  <div className="px-3 py-1 text-[10px] uppercase tracking-widest text-gold font-body">Results</div>
+                  <div className="px-3 py-1 text-[0.75rem] uppercase tracking-widest text-gold font-body">Results</div>
                   {searchResults.map((res) => (
                     <button
                       key={`${res.type}-${res.id}`}
@@ -116,7 +116,7 @@ export function AdminTopBar({ onMenuClick }: AdminTopBarProps) {
                         <p className="text-sm text-bone font-body truncate">{res.title}</p>
                         <p className="text-xs text-muted-text font-body truncate mt-0.5">{res.subtitle}</p>
                       </div>
-                      <span className="text-[10px] uppercase text-muted-text px-2 py-1 bg-white/5 rounded mt-1">
+                      <span className="text-[0.75rem] uppercase text-muted-text px-2 py-1 bg-white/5 rounded mt-1">
                         {res.type}
                       </span>
                     </button>
@@ -156,7 +156,7 @@ export function AdminTopBar({ onMenuClick }: AdminTopBarProps) {
               <div className="px-4 py-3 border-b border-gold/10 flex items-center justify-between">
                 <span className="font-body text-sm text-bone">Notifications</span>
                 {totalNotifications > 0 && (
-                  <span className="text-[10px] text-dusty-rose bg-dusty-rose/10 px-2 py-0.5 rounded-full font-medium">
+                  <span className="text-[0.75rem] text-dusty-rose bg-dusty-rose/10 px-2 py-0.5 rounded-full font-medium">
                     {totalNotifications} new
                   </span>
                 )}

@@ -40,7 +40,7 @@ function SectionCard({ title, children }: { title: string; children: React.React
 function FieldRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-[10px] text-muted-text font-body uppercase tracking-widest">{label}</label>
+      <label className="text-[0.75rem] text-muted-text font-body uppercase tracking-widest">{label}</label>
       {children}
     </div>
   );
@@ -77,8 +77,8 @@ function VariantRow({
       <div className="flex items-center justify-between gap-2">
         <div className="flex gap-2 items-center flex-wrap">
           <span className="text-bone font-body text-sm font-medium">{variant.size}</span>
-          <span className="text-[9px] uppercase tracking-widest text-muted-text bg-purple-900/30 text-purple-300 px-2 py-0.5 rounded-full">{variant.concentration}</span>
-          <span className="text-[10px] text-muted-text font-body">SKU: {variant.sku}</span>
+          <span className="text-[0.6875rem] uppercase tracking-widest text-muted-text bg-purple-900/30 text-purple-300 px-2 py-0.5 rounded-full">{variant.concentration}</span>
+          <span className="text-[0.75rem] text-muted-text font-body">SKU: {variant.sku}</span>
         </div>
         <div className="flex items-center gap-2 ml-auto">
           <span className={`text-xs font-body px-2 py-0.5 rounded-full ${variant.stock <= 5 ? "bg-red-900/30 text-red-400" : "bg-green-900/20 text-green-400"}`}>
@@ -109,15 +109,15 @@ function VariantRow({
           >
             <div className="grid grid-cols-3 gap-2 pt-2 border-t border-gold/10">
               <div className="flex flex-col gap-1">
-                <label className="text-[9px] text-muted-text uppercase tracking-widest">Price ($)</label>
+                <label className="text-[0.6875rem] text-muted-text uppercase tracking-widest">Price ($)</label>
                 <input type="number" value={price} onChange={e => setPrice(e.target.value)} className={inputCls + " text-xs py-1.5"} />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[9px] text-muted-text uppercase tracking-widest">Stock</label>
+                <label className="text-[0.6875rem] text-muted-text uppercase tracking-widest">Stock</label>
                 <input type="number" value={stock} onChange={e => setStock(e.target.value)} className={inputCls + " text-xs py-1.5"} />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[9px] text-muted-text uppercase tracking-widest">SKU</label>
+                <label className="text-[0.6875rem] text-muted-text uppercase tracking-widest">SKU</label>
                 <input type="text" value={sku} onChange={e => setSku(e.target.value)} className={inputCls + " text-xs py-1.5"} />
               </div>
             </div>
@@ -172,11 +172,11 @@ function AddVariantForm({ productId, onDone }: { productId: Id<"products">; onDo
       <p className="text-xs text-purple-300 font-body uppercase tracking-widest">New Variant</p>
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
         <div className="flex flex-col gap-1">
-          <label className="text-[9px] text-muted-text uppercase tracking-widest">Size *</label>
+          <label className="text-[0.6875rem] text-muted-text uppercase tracking-widest">Size *</label>
           <input name="size" value={form.size} onChange={handle} placeholder="50ml" className={inputCls + " text-xs py-1.5"} />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-[9px] text-muted-text uppercase tracking-widest">Concentration</label>
+          <label className="text-[0.6875rem] text-muted-text uppercase tracking-widest">Concentration</label>
           <select name="concentration" value={form.concentration} onChange={handle} className={selectCls + " text-xs py-1.5"}>
             <option>EDP</option>
             <option>Parfum</option>
@@ -185,15 +185,15 @@ function AddVariantForm({ productId, onDone }: { productId: Id<"products">; onDo
           </select>
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-[9px] text-muted-text uppercase tracking-widest">Price ($) *</label>
+          <label className="text-[0.6875rem] text-muted-text uppercase tracking-widest">Price ($) *</label>
           <input type="number" name="price" value={form.price} onChange={handle} placeholder="250" className={inputCls + " text-xs py-1.5"} />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-[9px] text-muted-text uppercase tracking-widest">SKU *</label>
+          <label className="text-[0.6875rem] text-muted-text uppercase tracking-widest">SKU *</label>
           <input name="sku" value={form.sku} onChange={handle} placeholder="BR540-50-EDP" className={inputCls + " text-xs py-1.5"} />
         </div>
         <div className="flex flex-col gap-1">
-          <label className="text-[9px] text-muted-text uppercase tracking-widest">Stock</label>
+          <label className="text-[0.6875rem] text-muted-text uppercase tracking-widest">Stock</label>
           <input type="number" name="stock" value={form.stock} onChange={handle} className={inputCls + " text-xs py-1.5"} />
         </div>
       </div>
@@ -344,10 +344,10 @@ export default function ProductEditPage({ params }: { params: Promise<{ id: stri
           <div className="flex-1 min-w-0">
             <h1 className="font-display text-xl text-bone truncate">{form.name}</h1>
             <div className="flex items-center gap-2 mt-0.5">
-              <span className={`text-[9px] uppercase tracking-widest px-2 py-0.5 rounded-full font-body ${form.status === "active" ? "bg-green-900/30 text-green-400" : "bg-gold/10 text-gold"}`}>
+              <span className={`text-[0.6875rem] uppercase tracking-widest px-2 py-0.5 rounded-full font-body ${form.status === "active" ? "bg-green-900/30 text-green-400" : "bg-gold/10 text-gold"}`}>
                 {form.status}
               </span>
-              <span className="text-[10px] text-muted-text font-body truncate">{product.brandName} · {product.slug}</span>
+              <span className="text-[0.75rem] text-muted-text font-body truncate">{product.brandName} · {product.slug}</span>
             </div>
           </div>
         </div>
@@ -370,7 +370,7 @@ export default function ProductEditPage({ params }: { params: Promise<{ id: stri
           { label: "Longevity", value: <RatingBar value={product.longevity} />, icon: null },
         ].map((stat, i) => (
           <div key={i} className="p-4 rounded-xl border border-gold/10 bg-white/[0.02] flex flex-col gap-1.5">
-            <span className="text-[9px] uppercase tracking-widest text-muted-text font-body">{stat.label}</span>
+            <span className="text-[0.6875rem] uppercase tracking-widest text-muted-text font-body">{stat.label}</span>
             <span className="font-display text-xl text-bone">{stat.value}</span>
           </div>
         ))}

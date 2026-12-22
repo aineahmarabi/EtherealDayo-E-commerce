@@ -161,7 +161,7 @@ export default function SettingsPage() {
           <>
             {STORE_KEYS.map(({ key, label, placeholder, icon: Icon }) => (
               <div key={key} className="flex flex-col gap-1.5">
-                <label className="text-[10px] tracking-widest uppercase text-muted-text font-body flex items-center gap-1.5">
+                <label className="text-[0.75rem] tracking-widest uppercase text-muted-text font-body flex items-center gap-1.5">
                   <Icon size={10} />
                   {label}
                 </label>
@@ -194,17 +194,17 @@ export default function SettingsPage() {
         </p>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] tracking-widest uppercase text-muted-text font-body">Current PIN</label>
+          <label className="text-[0.75rem] tracking-widest uppercase text-muted-text font-body">Current PIN</label>
           <PinInput value={currentPin} onChange={setCurrentPin} placeholder="••••" show={showCurrent} onToggle={() => setShowCurrent((v) => !v)} />
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] tracking-widest uppercase text-muted-text font-body">New PIN</label>
+          <label className="text-[0.75rem] tracking-widest uppercase text-muted-text font-body">New PIN</label>
           <PinInput value={newPin} onChange={setNewPin} placeholder="••••" show={showNew} onToggle={() => setShowNew((v) => !v)} />
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label className="text-[10px] tracking-widest uppercase text-muted-text font-body">Confirm New PIN</label>
+          <label className="text-[0.75rem] tracking-widest uppercase text-muted-text font-body">Confirm New PIN</label>
           <PinInput value={confirmPin} onChange={setConfirmPin} placeholder="••••" show={showConfirm} onToggle={() => setShowConfirm((v) => !v)} />
         </div>
 
@@ -233,7 +233,7 @@ export default function SettingsPage() {
           <h2 className="font-display text-sm text-bone tracking-wide">Shipping Zones & Rates</h2>
           <button
             onClick={() => setShowAddRate(!showAddRate)}
-            className="ml-auto flex items-center gap-1.5 px-3 py-1.5 text-[11px] tracking-widest uppercase font-body bg-gold text-noir rounded-lg hover:bg-gold-soft transition-colors cursor-pointer"
+            className="ml-auto flex items-center gap-1.5 px-3 py-1.5 text-[0.8125rem] tracking-widest uppercase font-body bg-gold text-noir rounded-lg hover:bg-gold-soft transition-colors cursor-pointer"
           >
             <Plus size={11} /> Add Zone
           </button>
@@ -254,11 +254,11 @@ export default function SettingsPage() {
         {showAddRate && (
           <form onSubmit={handleAddRate} className="flex gap-3 items-end p-4 rounded-xl border border-gold/15 bg-noir/40">
             <div className="flex flex-col gap-1 flex-1">
-              <label className="text-[10px] uppercase tracking-wider text-muted-text font-body">Zone / Method Name *</label>
+              <label className="text-[0.75rem] uppercase tracking-wider text-muted-text font-body">Zone / Method Name *</label>
               <input required value={newRate.name} onChange={e => setNewRate(r => ({ ...r, name: e.target.value }))} className="px-3 py-2.5 text-sm bg-noir/40 border border-gold/15 rounded-lg text-bone font-body placeholder:text-muted-text focus:border-gold/40 focus:outline-none transition-colors" placeholder="e.g. Nairobi CBD Delivery" />
             </div>
             <div className="flex flex-col gap-1 w-32">
-              <label className="text-[10px] uppercase tracking-wider text-muted-text font-body">Price (KES) *</label>
+              <label className="text-[0.75rem] uppercase tracking-wider text-muted-text font-body">Price (KES) *</label>
               <input required type="number" value={newRate.price} onChange={e => setNewRate(r => ({ ...r, price: e.target.value }))} className="px-3 py-2.5 text-sm bg-noir/40 border border-gold/15 rounded-lg text-bone font-body placeholder:text-muted-text focus:border-gold/40 focus:outline-none transition-colors" placeholder="500" />
             </div>
             <button type="submit" className="px-4 py-2.5 bg-gold text-noir rounded-lg text-xs uppercase tracking-wider font-medium hover:bg-gold-soft transition-colors cursor-pointer whitespace-nowrap">Add</button>

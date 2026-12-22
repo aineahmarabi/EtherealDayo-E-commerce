@@ -233,7 +233,7 @@ export default function ProductsPage() {
                   </svg>
                 )}
                 {/* Status badge */}
-                <div className={`absolute top-2 left-2 px-1.5 py-0.5 rounded text-[9px] uppercase tracking-wider font-body ${product.status === "active" ? "bg-green-900/40 text-green-400" : "bg-bordeaux/30 text-dusty-rose"} z-10`}>
+                <div className={`absolute top-2 left-2 px-1.5 py-0.5 rounded text-[0.6875rem] uppercase tracking-wider font-body ${product.status === "active" ? "bg-green-900/40 text-green-400" : "bg-bordeaux/30 text-dusty-rose"} z-10`}>
                   {product.status}
                 </div>
               </div>
@@ -242,7 +242,7 @@ export default function ProductsPage() {
               <div className="flex flex-col gap-0.5 flex-1">
                 <p className="text-xs text-muted-text font-body">{product.brandName}</p>
                 <p className="text-sm font-display text-bone leading-snug">{product.name}</p>
-                <p className="text-[11px] text-muted-text font-body">{product.family}</p>
+                <p className="text-[0.8125rem] text-muted-text font-body">{product.family}</p>
                 {product.variants?.[0]?.price && (
                   <p className="text-sm text-gold font-body mt-0.5">{formatKES(product.variants[0].price)}</p>
                 )}

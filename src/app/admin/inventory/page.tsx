@@ -37,7 +37,7 @@ export default function InventoryPage() {
               <thead className="border-b border-gold/10 bg-bordeaux-deep/10">
                 <tr>
                   {[["Product", ""], ["Brand", "hidden md:table-cell"], ["Size", "hidden sm:table-cell"], ["Conc.", "hidden sm:table-cell"], ["SKU", "hidden lg:table-cell"], ["Stock", ""], ["Adjust", ""]].map(([h, cls]) => (
-                    <th key={h} className={`px-3 sm:px-4 py-3 text-left text-[10px] tracking-widest uppercase text-muted-text whitespace-nowrap ${cls}`}>{h}</th>
+                    <th key={h} className={`px-3 sm:px-4 py-3 text-left text-[0.75rem] tracking-widest uppercase text-muted-text whitespace-nowrap ${cls}`}>{h}</th>
                   ))}
                 </tr>
               </thead>
@@ -47,7 +47,7 @@ export default function InventoryPage() {
                 const isLow = variant.stock <= 5;
                 return (
                   <tr key={variant._id} className="hover:bg-bordeaux-deep/10 transition-colors">
-                    <td className="px-3 sm:px-4 py-3 text-bone min-w-[140px]">{product?.name ?? "—"}<span className="sm:hidden block text-[10px] text-muted-text mt-0.5">{variant.size} · {variant.concentration}</span></td>
+                    <td className="px-3 sm:px-4 py-3 text-bone min-w-[140px]">{product?.name ?? "—"}<span className="sm:hidden block text-[0.75rem] text-muted-text mt-0.5">{variant.size} · {variant.concentration}</span></td>
                     <td className="hidden md:table-cell px-4 py-3 text-muted-text text-xs">{product?.brandName ?? "—"}</td>
                     <td className="hidden sm:table-cell px-4 py-3 text-bone/80">{variant.size}</td>
                     <td className="hidden sm:table-cell px-4 py-3 text-bone/80">{variant.concentration}</td>
@@ -55,7 +55,7 @@ export default function InventoryPage() {
                     <td className="px-3 sm:px-4 py-3">
                       <span className={`font-mono text-sm ${isLow ? "text-dusty-rose" : "text-bone"}`}>
                         {variant.stock}
-                        {variant.stock <= 0 && <span className="ml-1 text-[10px] text-muted-text">(still sells)</span>}
+                        {variant.stock <= 0 && <span className="ml-1 text-[0.75rem] text-muted-text">(still sells)</span>}
                       </span>
                     </td>
                     <td className="px-3 sm:px-4 py-3">

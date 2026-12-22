@@ -103,7 +103,7 @@ export default function AdminLoginPage() {
           <span className="font-display text-2xl tracking-widest uppercase text-bone">
             Ethereal Dayo
           </span>
-          <span className="text-[10px] tracking-[0.35em] uppercase text-gold font-body">
+          <span className="text-[0.75rem] tracking-[0.35em] uppercase text-gold font-body">
             Admin &amp; Staff Access
           </span>
         </div>

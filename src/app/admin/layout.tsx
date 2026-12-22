@@ -103,7 +103,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   };
 
   return (
-    <div className="min-h-dvh bg-noir flex">
+    <div className="admin-root min-h-dvh bg-noir flex">
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -151,7 +151,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 {item.label}
                 <span className="ml-auto flex items-center gap-1">
                   {badge != null && badge > 0 && (
-                    <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center leading-none ${
+                    <span className={`text-[0.75rem] font-bold px-1.5 py-0.5 rounded-full min-w-[18px] text-center leading-none ${
                       item.href === "/admin/inquiries" ? "bg-dusty-rose text-noir" : "bg-gold text-noir"
                     }`}>
                       {badge > 99 ? "99+" : badge}
