@@ -1,5 +1,7 @@
 "use client";
 
+import { BackHome } from "@/components/layout/BackHome";
+
 import { useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -33,6 +35,7 @@ export default function BrandsPage() {
           </div>
         </div>
         <div className="max-w-7xl mx-auto relative z-10">
+          <BackHome crumbs={[{ label: "Shop by Brand" }]} className="mb-10" />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

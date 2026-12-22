@@ -25,7 +25,7 @@
   --color-accent-new: #A86C9E;
 
   /* Typography */
-  --font-display: var(--font-jost), 'Jost', sans-serif;
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
   --font-body: var(--font-jost), 'Jost', sans-serif;
 
   /* Border radius */
@@ -65,6 +65,11 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+}
+
+/* Admin keeps the clean sans for headings; the serif is storefront-only */
+.admin-root {
+  --font-display: var(--font-jost), 'Jost', sans-serif;
 }
 
 /* Admin + cashier: scale all rem-based type and spacing up 12.5% for readability */
@@ -110,6 +115,82 @@ body {
   color: var(--bone);
 }
 
+/* Serif numerals should be lining (100ml, Ksh 3,500), not old-style */
+.font-display {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+
+/* ── Liquid glass (iOS-style) ───────────────────────────────────────
+   Layers: tinted translucent body + blur/saturation + SVG refraction
+   (Chromium) + bright rim light + soft depth shadow + specular sheen. */
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 0.16) 0%, rgb(255 255 255 / 0.05) 45%, rgb(255 255 255 / 0.1) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  /* Chromium only: bend the backdrop like real glass. Ignored elsewhere. */
+  backdrop-filter: blur(6px) url(#liquid-refraction) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -1px 0 rgb(255 255 255 / 0.1),
+    inset 1px 0 0 rgb(255 255 255 / 0.22),
+    inset -1px 0 0 rgb(255 255 255 / 0.12),
+    inset 0 0 24px rgb(255 255 255 / 0.06),
+    0 10px 40px rgb(0 0 0 / 0.38),
+    0 2px 6px rgb(0 0 0 / 0.35);
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+}
+/* Specular highlight sweeping across the top-left, like a light on glass */
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    radial-gradient(120% 140% at 12% -30%, rgb(255 255 255 / 0.32) 0%, transparent 48%),
+    radial-gradient(90% 120% at 100% 130%, rgb(201 169 97 / 0.16) 0%, transparent 55%);
+  pointer-events: none;
+}
+.liquid-glass.is-scrolled {
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 0.2) 0%, rgb(255 255 255 / 0.07) 45%, rgb(255 255 255 / 0.13) 100%),
+    rgb(10 4 20 / 0.35);
+}
+/* Dropdowns: same glass, darker tint so text stays crisp */
+.liquid-glass-menu {
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03)),
+    rgb(12 5 24 / 0.88);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  backdrop-filter: blur(40px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 20px 50px rgb(0 0 0 / 0.5);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass, .liquid-glass-menu { background: rgb(20 10 40 / 0.95); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* Storefront type helpers */
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* Soft mask so scrolling columns fade at the edges */
+.fade-y {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+}
+
 /* Gold hairline utility */
 .hairline {
   height: 1px;
@@ -129,8 +210,8 @@ body {
 /* ── Hero gallery marquee ─────────────────────────────────────────── */
 @keyframes marquee-up   { from { transform: translateY(0); }    to { transform: translateY(-50%); } }
 @keyframes marquee-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
-.marquee-up   { animation: marquee-up   linear infinite; }
-.marquee-down { animation: marquee-down linear infinite; }
+.marquee-up   { animation: marquee-up   var(--marquee-dur, 120s) linear infinite; }
+.marquee-down { animation: marquee-down var(--marquee-dur, 120s) linear infinite; }
 .marquee-pause:hover .marquee-up,
 .marquee-pause:hover .marquee-down { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {

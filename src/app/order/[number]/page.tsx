@@ -1,5 +1,7 @@
 "use client";
 
+import { BackHome } from "@/components/layout/BackHome";
+
 import { use, useState } from "react";
 import { useQuery } from "convex/react";
 import { motion } from "framer-motion";
@@ -47,6 +49,7 @@ export default function OrderConfirmationPage({ params }: { params: Promise<{ nu
   return (
     <div className="min-h-dvh bg-ink">
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-20">
+        <BackHome crumbs={[{ label: "Order" }]} className="mb-10" />
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

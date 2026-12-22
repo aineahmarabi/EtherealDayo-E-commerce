@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Jost } from "next/font/google";
+import { Jost, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import { ConvexClientProvider } from "@/components/providers/ConvexClientProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
-import { SearchOverlay } from "@/components/search/SearchOverlay";
 import { PageTracker } from "@/components/layout/PageTracker";
 import { FlyingCartItem } from "@/components/cart/FlyingCartItem";
 
@@ -14,6 +13,14 @@ const jost = Jost({
   variable: "--font-jost",
   display: "swap",
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  variable: "--font-cormorant",
+  display: "swap",
+  weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
 });
 
@@ -48,7 +55,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${jost.variable}`}
+      className={`${jost.variable} ${cormorant.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-dvh bg-ink text-bone font-body antialiased">
@@ -58,7 +65,6 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
           <CartDrawer />
-          <SearchOverlay />
           <FlyingCartItem />
         </ConvexClientProvider>
       </body>

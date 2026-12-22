@@ -1,18 +1,15 @@
 import { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Shipping Policy | Ethereal Dayo",
 };
+import { BackHome } from "@/components/layout/BackHome";
 
 export default function ShippingPage() {
   return (
     <div className="min-h-dvh bg-ink pt-32 pb-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm text-muted-text hover:text-bone transition-colors font-body mb-10">
-          <ArrowLeft size={14} /> Back
-        </Link>
+        <BackHome crumbs={[{ label: "Shipping" }]} className="mb-10" />
         
         <div className="flex flex-col gap-10">
           <div className="flex flex-col gap-3">

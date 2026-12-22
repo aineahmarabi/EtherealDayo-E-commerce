@@ -1,5 +1,7 @@
 "use client";
 
+import { BackHome } from "@/components/layout/BackHome";
+
 import { useCartStore } from "@/store/cartStore";
 import Link from "next/link";
 import Image from "next/image";
@@ -14,6 +16,7 @@ export default function CartPage() {
   return (
     <div className="min-h-dvh bg-ink pt-32 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
+        <BackHome crumbs={[{ label: "Your Bag" }]} className="mb-8" />
         <h1 className="font-display text-3xl md:text-4xl text-bone tracking-tight mb-10">Your Bag</h1>
 
         {items.length === 0 ? (

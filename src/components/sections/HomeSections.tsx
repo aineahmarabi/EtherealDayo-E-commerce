@@ -28,55 +28,22 @@ function SectionReveal({ children, className }: { children: React.ReactNode; cla
 
 function SectionHeader({ label, title, href }: { label: string; title: string; href: string }) {
   return (
-    <div className="flex items-end justify-between mb-10">
-      <div className="flex flex-col gap-2">
-        <span className="text-[11px] tracking-[0.3em] uppercase text-gold font-body">{label}</span>
-        <h2 className="font-display text-2xl md:text-3xl text-bone tracking-tight">{title}</h2>
+    <div className="flex items-end justify-between gap-6 mb-12 lg:mb-16">
+      <div className="flex flex-col gap-4">
+        <span className="flex items-center gap-4">
+          <span className="h-px w-8 bg-gold" />
+          <span className="eyebrow">{label}</span>
+        </span>
+        <h2 className="font-display text-4xl md:text-6xl font-light text-bone tracking-tight leading-none">{title}</h2>
       </div>
       <Link
         href={href}
-        className="hidden sm:flex items-center gap-2 text-sm text-muted-text hover:text-bone transition-colors font-body group"
+        className="flex items-center gap-2 pb-1 text-sm uppercase tracking-[0.18em] text-bone/70 hover:text-gold transition-colors font-body group shrink-0"
       >
-        View all
+        <span className="border-b border-bone/25 group-hover:border-gold pb-1 transition-colors">View all</span>
         <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
       </Link>
     </div>
-  );
-}
-
-function BestsellerRow() {
-  const bestsellers = useQuery(api.products.listBestsellers);
-
-  return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <SectionReveal>
-          <SectionHeader
-            label="Most Coveted"
-            title="Bestsellers"
-            href="/bestsellers"
-          />
-        </SectionReveal>
-        {bestsellers === undefined || bestsellers.length === 0 ? (
-          <CollectionGridSkeleton count={4} />
-        ) : (
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={{
-              hidden: {},
-              show: { transition: { staggerChildren: 0.08 } },
-            }}
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-8"
-          >
-            {bestsellers.slice(0, 4).map((product) => (
-              <ProductCard key={product._id} product={product} />
-            ))}
-          </motion.div>
-        )}
-      </div>
-    </section>
   );
 }
 
@@ -84,8 +51,8 @@ function BrandsRow() {
   const brands = useQuery(api.brands.list);
 
   return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8 border-t border-gold/5">
-      <div className="max-w-7xl mx-auto">
+    <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-10 border-t border-bone/10">
+      <div className="max-w-[1600px] mx-auto">
         <SectionReveal>
           <SectionHeader
             label="The Houses"
@@ -95,7 +62,7 @@ function BrandsRow() {
         </SectionReveal>
 
         {brands === undefined || brands.length === 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
             {Array.from({ length: 5 }).map((_, i) => <BrandCardSkeleton key={i} />)}
           </div>
         ) : (
@@ -104,7 +71,7 @@ function BrandsRow() {
             whileInView="show"
             viewport={{ once: true }}
             variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6"
           >
             {brands.map((brand) => (
               <motion.div
@@ -116,7 +83,7 @@ function BrandsRow() {
               >
                 <Link
                   href={`/brand/${brand.slug}`}
-                  className="group flex flex-col items-center gap-3 p-6 rounded-2xl border border-gold/10 bg-bordeaux-deep/10 hover:border-gold/30 hover:bg-bordeaux-deep/20 transition-all duration-500"
+                  className="group flex h-full flex-col items-center gap-4 p-6 sm:p-8 rounded-2xl border border-bone/10 hover:border-gold/40 hover:bg-bone/[0.03] transition-all duration-500"
                 >
                   {/* Brand logo / monogram */}
                   {(() => {
@@ -133,12 +100,12 @@ function BrandsRow() {
                       </div>
                     ) : (
                       <div className="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center group-hover:border-gold/60 transition-colors">
-                        <span className="font-display text-lg text-gold">{brand.name.charAt(0)}</span>
+                        <span className="font-display text-2xl text-gold">{brand.name.charAt(0)}</span>
                       </div>
                     );
                   })()}
-                  <span className="text-sm font-display text-bone text-center leading-tight">{brand.name}</span>
-                  <p className="text-xs text-muted-text font-body text-center line-clamp-2">{brand.description}</p>
+                  <span className="text-xl font-display text-bone text-center leading-tight group-hover:text-gold transition-colors">{brand.name}</span>
+                  <p className="text-sm text-muted-text font-body text-center line-clamp-2">{brand.description}</p>
                 </Link>
               </motion.div>
             ))}
@@ -149,30 +116,30 @@ function BrandsRow() {
   );
 }
 
-function NewArrivalsRow() {
-  const newArrivals = useQuery(api.products.listNewArrivals, {});
+function AllFragrancesRow() {
+  const products = useQuery(api.products.listActive);
 
   return (
-    <section className="py-24 px-4 sm:px-6 lg:px-8 border-t border-gold/5">
-      <div className="max-w-7xl mx-auto">
+    <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-10 border-t border-bone/10">
+      <div className="max-w-[1600px] mx-auto">
         <SectionReveal>
           <SectionHeader
-            label="Just Arrived"
-            title="New Arrivals"
-            href="/new-arrivals"
+            label="The Collection"
+            title="All Fragrances"
+            href="/catalog"
           />
         </SectionReveal>
-        {newArrivals === undefined || newArrivals.length === 0 ? (
-          <CollectionGridSkeleton count={4} />
+        {products === undefined || products.length === 0 ? (
+          <CollectionGridSkeleton count={8} />
         ) : (
           <motion.div
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true }}
-            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 lg:gap-8"
+            viewport={{ once: true, margin: "-40px" }}
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04 } } }}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 lg:gap-x-8 lg:gap-y-14"
           >
-            {newArrivals.slice(0, 4).map((product) => (
+            {products.map((product) => (
               <ProductCard key={product._id} product={product} />
             ))}
           </motion.div>
@@ -184,15 +151,15 @@ function NewArrivalsRow() {
 
 function EditorialBand() {
   return (
-    <section className="py-32 px-4 sm:px-6 lg:px-8 border-t border-gold/5">
-      <div className="max-w-3xl mx-auto text-center">
+    <section className="py-28 lg:py-40 px-4 sm:px-6 lg:px-10 border-t border-bone/10">
+      <div className="max-w-4xl mx-auto text-center">
         <SectionReveal>
-          <div className="hairline mb-12 max-w-xs mx-auto" />
-          <blockquote className="font-display text-2xl md:text-4xl text-bone/70 leading-relaxed tracking-tight">
+          <div className="hairline mb-14 max-w-xs mx-auto" />
+          <blockquote className="font-display text-4xl md:text-6xl font-light text-bone/90 leading-[1.1] tracking-tight">
             &ldquo;Perfume is the most intense form of{" "}
-            <em className="text-dusty-rose not-italic">memory.&rdquo;</em>
+            <em className="italic text-gold">memory.&rdquo;</em>
           </blockquote>
-          <div className="hairline mt-12 max-w-xs mx-auto" />
+          <div className="hairline mt-14 max-w-xs mx-auto" />
         </SectionReveal>
       </div>
     </section>
@@ -210,9 +177,8 @@ function EmptyState({ message }: { message: string }) {
 export function HomeSections() {
   return (
     <div className="bg-ink">
-      <BestsellerRow />
       <BrandsRow />
-      <NewArrivalsRow />
+      <AllFragrancesRow />
       <EditorialBand />
     </div>
   );

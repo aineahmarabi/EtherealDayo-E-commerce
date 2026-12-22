@@ -9,7 +9,7 @@ import { api } from "../../../../convex/_generated/api";
 import { ProductHeroSkeleton, CollectionGridSkeleton } from "@/components/ui/Skeleton";
 import { AddToBag } from "@/components/product/AddToBag";
 import { ProductCard } from "@/components/product/ProductCard";
-import { ArrowLeft } from "lucide-react";
+import { BackHome } from "@/components/layout/BackHome";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -17,8 +17,8 @@ function ScentMeter({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
-        <span className="text-xs tracking-widest uppercase text-muted-text font-body">{label}</span>
-        <span className="text-xs text-bone/50 font-body">{value}%</span>
+        <span className="text-sm tracking-widest uppercase text-muted-text font-body">{label}</span>
+        <span className="text-sm text-bone/60 font-body">{value}%</span>
       </div>
       <div className="h-1 rounded-full bg-bordeaux-deep/40 overflow-hidden">
         <motion.div
@@ -59,12 +59,12 @@ function ScentPyramid({
           transition={{ duration: 0.6, delay, ease }}
           className="flex flex-col gap-2"
         >
-          <span className="text-[10px] tracking-[0.3em] uppercase text-gold font-body">{label}</span>
+          <span className="text-xs tracking-[0.3em] uppercase text-gold font-body">{label}</span>
           <div className="flex flex-wrap gap-2">
             {notes.map((note) => (
               <span
                 key={note}
-                className="px-3 py-1 rounded-full border border-gold/20 text-xs text-bone/70 font-body bg-bordeaux-deep/20"
+                className="px-4 py-1.5 rounded-full border border-bone/15 text-sm text-bone/80 font-body"
               >
                 {note}
               </span>
@@ -81,20 +81,22 @@ function BottleDisplay({ image, name }: { image?: string; name: string }) {
 
   if (image && !imgError) {
     return (
-      <div className="relative w-full aspect-[4/5] max-w-[360px] mx-auto flex items-end justify-center">
+      <div className="relative w-full h-[58dvh] min-h-[320px] lg:h-[calc(100dvh-14rem)] lg:min-h-[380px] lg:max-h-[760px]">
+        {/* Soft glow behind the bottle: depth without a box */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-burgundy/25 blur-3xl" />
         <Image
           src={image}
           alt={name}
           fill
-          className="object-contain object-bottom"
-          sizes="(max-width: 1024px) 100vw, 360px"
+          className="object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.45)]"
+          sizes="(max-width: 1024px) 100vw, 50vw"
           onError={() => setImgError(true)}
         />
       </div>
     );
   }
   return (
-    <div className="relative w-full aspect-[4/5] max-w-[360px] mx-auto flex items-end justify-center border border-gold/10 rounded-2xl bg-noir/40">
+    <div className="relative w-full h-[58dvh] min-h-[320px] lg:h-[calc(100dvh-14rem)] lg:min-h-[380px] lg:max-h-[760px] flex items-end justify-center">
       {/* Ambient glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full bg-gold/5 blur-3xl" />
       {/* Bottle SVG placeholder */}
@@ -133,8 +135,8 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
 
   if (data === undefined) {
     return (
-      <div className="min-h-dvh bg-ink pt-32 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
+      <div className="min-h-dvh bg-ink pt-32 px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto">
           <ProductHeroSkeleton />
         </div>
       </div>
@@ -170,34 +172,31 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
   return (
     <div className="min-h-dvh bg-ink">
       {/* Back link */}
-      <div className="pt-24 pb-0 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
-        <Link
-          href="/catalog"
-          className="inline-flex items-center gap-2 text-sm text-muted-text hover:text-bone transition-colors font-body mt-4"
-        >
-          <ArrowLeft size={14} />
-          Back to catalog
-        </Link>
+      <div className="pt-24 pb-0 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto">
+        <BackHome
+          crumbs={[{ label: "Catalog", href: "/catalog" }, { label: product.name }]}
+          className="mt-2"
+        />
       </div>
 
       {/* Product hero */}
-      <section className="py-10 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
-          <div className="grid lg:grid-cols-[1fr_1.3fr] gap-12 lg:gap-16 items-start">
+      <section className="py-5 lg:py-6 px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1400px] mx-auto">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-24 items-start">
             {/* Left: bottle + thumbnails */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease }}
-              className="w-full max-w-[360px] mx-auto flex flex-col gap-4"
+              className="w-full flex flex-col gap-4 lg:sticky lg:top-24"
             >
               <BottleDisplay image={mainImage} name={product.name} />
               {/* Thumbnail strip */}
               {product.images.length > 1 && (
-                <div className="flex gap-2.5 justify-center">
+                <div className="flex gap-3">
                   {product.images.slice(0, 4).map((img: string, i: number) => (
-                    <div key={i} className="w-14 h-14 rounded-lg overflow-hidden border border-gold/15 bg-bordeaux-deep/30 flex-shrink-0 cursor-pointer hover:border-gold/60 transition-colors">
-                      <Image src={img} alt={`${product.name} view ${i + 1}`} width={56} height={56} className="w-full h-full object-contain" />
+                    <div key={i} className="w-16 h-16 rounded-xl overflow-hidden border border-bone/10 bg-bone/[0.04] flex-shrink-0 cursor-pointer hover:border-gold/60 transition-colors">
+                      <Image src={img} alt={`${product.name} view ${i + 1}`} width={64} height={64} className="w-full h-full object-contain" />
                     </div>
                   ))}
                 </div>
@@ -209,17 +208,17 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease }}
-              className="flex flex-col gap-6 pt-2"
+              className="flex flex-col gap-8 pt-2 lg:pt-6"
             >
               {/* Brand + name */}
               <div className="flex flex-col gap-2">
-                <span className="text-xs tracking-[0.3em] uppercase text-gold font-body">
+                <span className="eyebrow">
                   {product.brandName}
                 </span>
-                <h1 className="font-display text-3xl md:text-4xl text-bone tracking-tight leading-tight">
+                <h1 className="font-display text-5xl md:text-7xl font-light text-bone tracking-tighter leading-[0.95]">
                   {product.name}
                 </h1>
-                <p className="text-xs text-muted-text font-body uppercase tracking-wider">
+                <p className="text-sm text-muted-text font-body uppercase tracking-[0.18em]">
                   {product.family} · {product.perfumer} · {product.year}
                 </p>
               </div>
@@ -241,8 +240,8 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
 
               {/* The Story / Description */}
               <div className="flex flex-col gap-2">
-                <span className="text-[10px] tracking-[0.2em] uppercase text-gold font-body font-semibold">The Story</span>
-                <p className="text-sm text-muted-text font-body leading-relaxed">
+                <span className="eyebrow">The Story</span>
+                <p className="text-lg text-bone/70 font-body leading-relaxed">
                   {product.story}
                 </p>
               </div>
@@ -254,7 +253,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-start">
                 {/* Scent Profile notes */}
                 <div className="flex flex-col gap-3">
-                  <span className="text-[10px] tracking-[0.2em] uppercase text-gold font-body font-semibold">Scent Profile</span>
+                  <span className="eyebrow">Scent Profile</span>
                   <ScentPyramid
                     top={product.notesTop}
                     heart={product.notesHeart}
@@ -264,7 +263,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
 
                 {/* Scent meters */}
                 <div className="flex flex-col gap-3">
-                  <span className="text-[10px] tracking-[0.2em] uppercase text-gold font-body font-semibold">Performance</span>
+                  <span className="eyebrow">Performance</span>
                   <div className="flex flex-col gap-3">
                     <ScentMeter label="Sillage" value={product.sillage} />
                     <ScentMeter label="Longevity" value={product.longevity} />
@@ -279,9 +278,9 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
 
       {/* Related */}
       {(related === undefined || (relatedProducts && relatedProducts.length > 0)) && (
-        <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-gold/5">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="font-display text-2xl text-bone mb-10 tracking-tight">You May Also Like</h2>
+        <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-10 border-t border-bone/10">
+          <div className="max-w-[1400px] mx-auto">
+            <h2 className="font-display text-4xl md:text-5xl font-light text-bone mb-12 tracking-tight">You May Also Like</h2>
             {relatedProducts === undefined ? (
               <CollectionGridSkeleton count={4} />
             ) : (
@@ -290,7 +289,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                 whileInView="show"
                 viewport={{ once: true }}
                 variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
-                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 lg:gap-6"
+                className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 lg:gap-x-8"
               >
                 {relatedProducts.map((p) => (
                   <ProductCard key={p._id} product={p} />

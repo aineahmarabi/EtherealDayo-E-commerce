@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useQuery } from "convex/react";
 import { CollectionGridSkeleton } from "@/components/ui/Skeleton";
 import { ProductCard } from "@/components/product/ProductCard";
+import { BackHome } from "@/components/layout/BackHome";
 import { api } from "../../../convex/_generated/api";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -61,7 +62,7 @@ export function CollectionPage({ label, title, subtitle, accentColor, queryName,
   return (
     <div className="min-h-dvh bg-ink">
       {/* Hero banner */}
-      <section className="relative pt-40 pb-20 px-4 sm:px-6 lg:px-8 border-b border-gold/5 overflow-hidden">
+      <section className="relative pt-44 pb-20 lg:pb-28 px-4 sm:px-6 lg:px-10 border-b border-bone/10 overflow-hidden">
         {heroImageDesktop ? (
           <div className="absolute inset-0 z-0">
             <div className="absolute top-[35%] bottom-0 left-0 right-0 sm:inset-0 z-0">
@@ -86,25 +87,29 @@ export function CollectionPage({ label, title, subtitle, accentColor, queryName,
             style={{ backgroundColor: accentColor }}
           />
         )}
-        <div className="max-w-7xl mx-auto relative z-10">
+        <div className="max-w-[1600px] mx-auto relative z-10">
+          <BackHome crumbs={[{ label: title }]} className="mb-10" />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease }}
-            className="flex flex-col gap-3"
+            className="flex flex-col gap-5"
           >
-            <span className="text-[11px] tracking-[0.35em] uppercase font-body" style={{ color: accentColor }}>
-              {label}
+            <span className="flex items-center gap-4">
+              <span className="h-px w-10 bg-gold" />
+              <span className="text-xs tracking-[0.32em] uppercase font-body" style={{ color: accentColor }}>
+                {label}
+              </span>
             </span>
-            <h1 className="font-display text-4xl md:text-6xl text-bone tracking-tight">{title}</h1>
-            {subtitle && <p className="text-muted-text font-body text-base max-w-md mt-1">{subtitle}</p>}
+            <h1 className="font-display text-6xl md:text-8xl font-light text-bone tracking-tighter leading-[0.95]">{title}</h1>
+            {subtitle && <p className="text-bone/70 font-body text-lg max-w-lg mt-2 leading-relaxed">{subtitle}</p>}
           </motion.div>
         </div>
       </section>
 
       {/* Grid */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-16 lg:py-24 px-4 sm:px-6 lg:px-10">
+        <div className="max-w-[1600px] mx-auto">
           {products === undefined || products.length === 0 ? (
             <CollectionGridSkeleton count={8} />
           ) : (
@@ -112,7 +117,7 @@ export function CollectionPage({ label, title, subtitle, accentColor, queryName,
               initial="hidden"
               animate="show"
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
-              className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 lg:gap-6"
+              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 lg:gap-x-8 lg:gap-y-14"
             >
               {products.map((product) => (
                 <ProductCard key={product._id} product={product} />

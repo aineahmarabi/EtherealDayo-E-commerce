@@ -1,5 +1,7 @@
 "use client";
 
+import { BackHome } from "@/components/layout/BackHome";
+
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useMutation } from "convex/react";
@@ -32,6 +34,7 @@ export default function ContactPage() {
       <section className="relative pt-40 pb-20 px-4 sm:px-6 lg:px-8">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full blur-3xl opacity-8 bg-dusty-rose pointer-events-none" />
         <div className="max-w-2xl mx-auto">
+          <BackHome crumbs={[{ label: "Contact" }]} className="mb-10" />
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}

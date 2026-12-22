@@ -11,6 +11,7 @@ import { useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import { cn } from "@/lib/utils";
 import { getBrandImage } from "@/lib/brandImages";
+import { NavSearch } from "@/components/search/NavSearch";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -20,7 +21,7 @@ export function Navbar() {
   const dropTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const { itemCount, openCart } = useCartStore();
-  const { openSearch } = useSearchStore();
+  const { isOpen: searchOpen, openSearch } = useSearchStore();
   
   const [mounted, setMounted] = useState(false);
   const [hasOrder, setHasOrder] = useState(false);
@@ -74,15 +75,21 @@ export function Navbar() {
   return (
     <>
       <header
-        className={cn(
-          "fixed top-0 inset-x-0 z-50 transition-all duration-500",
-          scrolled
-            ? "border-b border-gold/10 bg-noir/90 backdrop-blur-md"
-            : "bg-transparent"
-        )}
+        className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4"
       >
+        {/* SVG refraction map used by the liquid-glass backdrop (Chromium) */}
+        <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
+          <filter id="liquid-refraction" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="7" result="noise" />
+            <feGaussianBlur in="noise" stdDeviation="3" result="softNoise" />
+            <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="26" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
         <nav
-          className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center"
+          className={cn(
+            "liquid-glass pointer-events-auto mx-auto flex h-16 max-w-[1400px] items-center rounded-full pl-5 pr-4 sm:pl-7 sm:pr-6 lg:h-[4.5rem] lg:pl-10 lg:pr-8",
+            scrolled && "is-scrolled"
+          )}
           aria-label="Main navigation"
         >
           {/* === DESKTOP ===
@@ -90,13 +97,13 @@ export function Navbar() {
           */}
           <div className="hidden lg:flex flex-1 items-center relative">
             {/* Official Logo on the far left */}
-            <Link href="/" className="z-10 flex-shrink-0 relative overflow-hidden h-[50px] w-[220px]" aria-label="Ethereal Dayo — Home">
-              <Image src="/logo.png" alt="Ethereal Dayo" width={300} height={300} className="object-contain w-[300px] h-[300px] absolute top-1/2 left-[-15px] -translate-y-1/2" priority />
+            <Link href="/" className="z-10 flex-shrink-0 relative overflow-hidden h-14 w-[17rem] -ml-1" aria-label="Ethereal Dayo — Home">
+              <Image src="/logo.png" alt="Ethereal Dayo" width={380} height={380} className="object-contain w-[380px] h-[380px] absolute top-1/2 left-[-24px] -translate-y-1/2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)]" priority />
             </Link>
 
             {/* All nav links — absolutely centered in the full nav width */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="flex items-center gap-6 pointer-events-auto">
+            <div className={cn("absolute inset-0 flex items-center justify-center pointer-events-none transition-transform duration-500 ease-out", searchOpen && "-translate-x-20")}>
+              <div className="flex items-center gap-10 pointer-events-auto">
                 <NavLink href="/for-her">For Her</NavLink>
                 <NavLink href="/catalog">Catalog</NavLink>
 
@@ -107,7 +114,7 @@ export function Navbar() {
                   onMouseLeave={handleBrandLeave}
                 >
                   <button
-                    className="flex items-center gap-1 text-sm tracking-wide text-bone/80 hover:text-bone transition-colors duration-200 font-body cursor-pointer"
+                    className="flex items-center gap-1 text-[0.8125rem] uppercase tracking-[0.18em] text-bone/80 hover:text-gold transition-colors duration-200 font-body cursor-pointer"
                     aria-expanded={brandDropOpen}
                     aria-haspopup="true"
                   >
@@ -128,7 +135,7 @@ export function Navbar() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.2 }}
-                        className="absolute left-1/2 -translate-x-1/2 top-full mt-3 w-56 rounded-xl border border-gold/20 bg-noir/95 backdrop-blur-sm py-2 shadow-2xl z-10"
+                        className="liquid-glass-menu absolute left-1/2 -translate-x-1/2 top-full mt-5 w-64 rounded-3xl py-3 z-10"
                         onMouseEnter={handleBrandEnter}
                         onMouseLeave={handleBrandLeave}
                       >
@@ -177,10 +184,10 @@ export function Navbar() {
 
             {/* Isolated Track Order Link */}
             {hasOrder && (
-              <div className="absolute right-40 top-1/2 -translate-y-1/2 hidden lg:block">
+              <div className={cn("absolute top-1/2 hidden -translate-y-1/2 transition-all duration-500 ease-out lg:block", searchOpen ? "right-[15rem]" : "right-40")}>
                 <Link
                   href="/track"
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-gold/40 bg-gold/5 text-[10px] text-gold uppercase tracking-widest font-body hover:bg-gold hover:text-noir transition-all duration-300 shadow-[0_0_15px_rgba(212,175,55,0.15)] group"
+                  className="flex items-center gap-2 px-4 py-2 rounded-full border border-gold/40 text-xs text-gold uppercase tracking-[0.18em] font-body hover:bg-gold hover:text-noir transition-all duration-300 group"
                 >
                   <motion.div
                     animate={{ x: [0, 4, 0] }}
@@ -195,13 +202,23 @@ export function Navbar() {
 
             {/* Icons — always at the far right edge */}
             <div className="ml-auto flex items-center gap-5">
-              <button
-                onClick={openSearch}
-                aria-label="Search fragrances"
-                className="text-bone/70 hover:text-gold transition-colors duration-200 cursor-pointer"
-              >
-                <Search size={18} />
-              </button>
+              <AnimatePresence mode="wait" initial={false}>
+                {searchOpen ? (
+                  <NavSearch key="nav-search" />
+                ) : (
+                  <motion.button
+                    key="search-btn"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    onClick={openSearch}
+                    aria-label="Search fragrances"
+                    className="text-bone/70 hover:text-gold transition-colors duration-200 cursor-pointer"
+                  >
+                    <Search size={18} />
+                  </motion.button>
+                )}
+              </AnimatePresence>
               <button
                 onClick={openCart}
                 aria-label={`Cart — ${count} item${count !== 1 ? "s" : ""}`}
@@ -233,22 +250,34 @@ export function Navbar() {
               <Menu size={22} />
             </button>
 
-            <Link
-              href="/"
-              className="z-10 flex-shrink-0 relative overflow-hidden h-[40px] w-[180px]"
-              aria-label="Ethereal Dayo — Home"
-            >
-              <Image src="/logo.png" alt="Ethereal Dayo" width={240} height={240} className="object-contain w-[240px] h-[240px] absolute top-1/2 left-[-10px] -translate-y-1/2" priority />
-            </Link>
-
-            <div className="flex items-center gap-4">
-              <button
-                onClick={openSearch}
-                aria-label="Search"
-                className="text-bone/70 hover:text-gold transition-colors cursor-pointer"
+            {!searchOpen && (
+              <Link
+                href="/"
+                className="z-10 flex-shrink-0 relative overflow-hidden h-12 w-[13.5rem]"
+                aria-label="Ethereal Dayo — Home"
               >
-                <Search size={18} />
-              </button>
+                <Image src="/logo.png" alt="Ethereal Dayo" width={300} height={300} className="object-contain w-[300px] h-[300px] absolute top-1/2 left-[-16px] -translate-y-1/2 drop-shadow-[0_2px_8px_rgba(0,0,0,0.55)]" priority />
+              </Link>
+            )}
+
+            <div className={cn("flex items-center gap-4", searchOpen && "ml-3 min-w-0 flex-1")}>
+              <AnimatePresence mode="wait" initial={false}>
+                {searchOpen ? (
+                  <NavSearch key="nav-search-m" />
+                ) : (
+                  <motion.button
+                    key="search-btn-m"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    onClick={openSearch}
+                    aria-label="Search"
+                    className="text-bone/70 hover:text-gold transition-colors cursor-pointer"
+                  >
+                    <Search size={18} />
+                  </motion.button>
+                )}
+              </AnimatePresence>
               <button
                 onClick={openCart}
                 aria-label={`Cart — ${count} item${count !== 1 ? "s" : ""}`}
@@ -284,15 +313,15 @@ export function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
-              className="fixed inset-y-0 left-0 z-[70] w-80 bg-noir border-r border-gold/10 flex flex-col lg:hidden"
+              className="fixed inset-y-0 left-0 z-[70] w-[85vw] max-w-sm bg-noir border-r border-bone/10 flex flex-col lg:hidden"
               /* Stop touch events from reaching the canvas beneath */
               onTouchStart={(e) => e.stopPropagation()}
               onTouchMove={(e) => e.stopPropagation()}
               onTouchEnd={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between px-6 py-5 border-b border-gold/10 flex-shrink-0">
-                <span className="font-display text-sm tracking-widest uppercase text-bone">
-                  ⟡ Ethereal Dayo ⟡
+                <span className="font-display text-2xl font-light tracking-wide text-bone">
+                  Ethereal <span className="italic text-gold">Dayo</span>
                 </span>
                 <button
                   onClick={() => setMenuOpen(false)}
@@ -318,7 +347,7 @@ export function Navbar() {
 
                 <div className="hairline my-5" />
 
-                <p className="text-xs text-muted-text uppercase tracking-widest mb-3">Shop by Brand</p>
+                <p className="eyebrow mb-3">Shop by Brand</p>
                 <MobileNavLink href="/brands" onClick={() => setMenuOpen(false)}>All Houses</MobileNavLink>
                 {brands === undefined || brands.length === 0 ? (
                   <div className="py-3 pl-2 text-sm text-muted-text font-body">Loading…</div>
@@ -350,10 +379,10 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
   return (
     <Link
       href={href}
-      className="text-sm tracking-wide text-bone/80 hover:text-bone transition-colors duration-200 relative group font-body"
+      className="text-[0.8125rem] uppercase tracking-[0.18em] text-bone/80 hover:text-gold transition-colors duration-200 relative group font-body py-2"
     >
       {children}
-      <span className="absolute -bottom-0.5 left-0 w-0 h-px bg-gold group-hover:w-full transition-all duration-300" />
+      <span className="absolute bottom-0 left-0 w-0 h-px bg-gold group-hover:w-full transition-all duration-300" />
     </Link>
   );
 }
@@ -371,7 +400,7 @@ function MobileNavLink({
     <Link
       href={href}
       onClick={onClick}
-      className="py-3 text-bone/70 hover:text-bone text-base font-body transition-colors border-b border-gold/5 last:border-0"
+      className="py-3.5 font-display text-2xl font-light text-bone/80 hover:text-gold transition-colors border-b border-bone/10 last:border-0"
     >
       {children}
     </Link>

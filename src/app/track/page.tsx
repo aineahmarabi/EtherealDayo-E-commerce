@@ -1,5 +1,7 @@
 "use client";
 
+import { BackHome } from "@/components/layout/BackHome";
+
 import { useState, useEffect } from "react";
 import { useQuery } from "convex/react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -64,6 +66,7 @@ export default function TrackOrderPage() {
           transition={{ duration: 0.7 }}
           className="w-full max-w-xl flex flex-col gap-8"
         >
+          <BackHome crumbs={[{ label: "Track Order" }]} />
           <div className="text-center flex flex-col gap-3">
             <h1 className="font-display text-3xl sm:text-4xl text-bone">Track Your Order</h1>
             <p className="text-muted-text font-body text-sm max-w-sm mx-auto">

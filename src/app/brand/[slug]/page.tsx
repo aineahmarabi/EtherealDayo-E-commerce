@@ -1,5 +1,7 @@
 "use client";
 
+import { BackHome } from "@/components/layout/BackHome";
+
 import { useQuery } from "convex/react";
 import { motion } from "framer-motion";
 import { use } from "react";
@@ -67,6 +69,7 @@ export default function BrandPage({ params }: { params: Promise<{ slug: string }
                 transition={{ duration: 0.7, ease }}
                 className="flex flex-col gap-4"
               >
+                <BackHome crumbs={[{ label: "Shop by Brand", href: "/brands" }, { label: brand.name }]} className="mb-2" />
                 <div className="flex items-center gap-4">
                   {/* Brand logo circle */}
                   {heroImage ? (
