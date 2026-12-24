@@ -52,7 +52,7 @@ function BrandsRow() {
 
   return (
     <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-10 border-t border-bone/10">
-      <div className="max-w-[1600px] mx-auto">
+      <div className="max-w-400 mx-auto">
         <SectionReveal>
           <SectionHeader
             label="The Houses"
@@ -62,8 +62,8 @@ function BrandsRow() {
         </SectionReveal>
 
         {brands === undefined || brands.length === 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
-            {Array.from({ length: 5 }).map((_, i) => <BrandCardSkeleton key={i} />)}
+          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3 lg:gap-4">
+            {Array.from({ length: 6 }).map((_, i) => <BrandCardSkeleton key={i} />)}
           </div>
         ) : (
           <motion.div
@@ -71,7 +71,7 @@ function BrandsRow() {
             whileInView="show"
             viewport={{ once: true }}
             variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6"
+            className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-3 lg:gap-4"
           >
             {brands.map((brand) => (
               <motion.div
@@ -83,29 +83,28 @@ function BrandsRow() {
               >
                 <Link
                   href={`/brand/${brand.slug}`}
-                  className="group flex h-full flex-col items-center gap-4 p-6 sm:p-8 rounded-2xl border border-bone/10 hover:border-gold/40 hover:bg-bone/[0.03] transition-all duration-500"
+                  className="group flex h-full flex-col items-center justify-center gap-3 p-4 rounded-2xl border border-bone/10 hover:border-gold/40 hover:bg-bone/3 transition-all duration-500"
                 >
                   {/* Brand logo / monogram */}
                   {(() => {
                     const img = getBrandImage(brand.slug);
                     return img ? (
-                      <div className="w-16 h-16 rounded-full overflow-hidden border border-gold/20 group-hover:border-gold/50 transition-colors flex items-center justify-center bg-white">
+                      <div className="w-full max-w-28 h-14 rounded-xl overflow-hidden px-2 py-1.5 border border-gold/20 group-hover:border-gold/50 transition-colors flex items-center justify-center bg-white">
                         <Image
                           src={img}
                           alt={brand.name}
-                          width={48}
-                          height={48}
-                          className="object-contain w-10 h-10"
+                          width={96}
+                          height={44}
+                          className="object-contain w-full h-full"
                         />
                       </div>
                     ) : (
                       <div className="w-12 h-12 rounded-full border border-gold/30 flex items-center justify-center group-hover:border-gold/60 transition-colors">
-                        <span className="font-display text-2xl text-gold">{brand.name.charAt(0)}</span>
+                        <span className="font-display text-xl text-gold">{brand.name.charAt(0)}</span>
                       </div>
                     );
                   })()}
-                  <span className="text-xl font-display text-bone text-center leading-tight group-hover:text-gold transition-colors">{brand.name}</span>
-                  <p className="text-sm text-muted-text font-body text-center line-clamp-2">{brand.description}</p>
+                  <span className="text-sm sm:text-base font-display text-bone text-center leading-tight group-hover:text-gold transition-colors">{brand.name}</span>
                 </Link>
               </motion.div>
             ))}
@@ -121,7 +120,7 @@ function AllFragrancesRow() {
 
   return (
     <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-10 border-t border-bone/10">
-      <div className="max-w-[1600px] mx-auto">
+      <div className="max-w-400 mx-auto">
         <SectionReveal>
           <SectionHeader
             label="The Collection"

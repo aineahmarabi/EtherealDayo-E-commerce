@@ -26,7 +26,7 @@ function ScentMeter({ label, value }: { label: string; value: number }) {
           whileInView={{ width: `${value}%` }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.2, ease }}
-          className="h-full rounded-full bg-gradient-to-r from-burgundy to-gold"
+          className="h-full rounded-full bg-linear-to-r from-burgundy to-gold"
         />
       </div>
     </div>
@@ -81,7 +81,7 @@ function BottleDisplay({ image, name }: { image?: string; name: string }) {
 
   if (image && !imgError) {
     return (
-      <div className="relative w-full h-[58dvh] min-h-[320px] lg:h-[calc(100dvh-14rem)] lg:min-h-[380px] lg:max-h-[760px]">
+      <div className="relative w-full h-[58dvh] min-h-80 lg:h-[calc(100dvh-14rem)] lg:min-h-95 lg:max-h-190">
         {/* Soft glow behind the bottle: depth without a box */}
         <div className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-burgundy/25 blur-3xl" />
         <Image
@@ -96,7 +96,7 @@ function BottleDisplay({ image, name }: { image?: string; name: string }) {
     );
   }
   return (
-    <div className="relative w-full h-[58dvh] min-h-[320px] lg:h-[calc(100dvh-14rem)] lg:min-h-[380px] lg:max-h-[760px] flex items-end justify-center">
+    <div className="relative w-full h-[58dvh] min-h-80 lg:h-[calc(100dvh-14rem)] lg:min-h-95 lg:max-h-190 flex items-end justify-center">
       {/* Ambient glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full bg-gold/5 blur-3xl" />
       {/* Bottle SVG placeholder */}
@@ -136,7 +136,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
   if (data === undefined) {
     return (
       <div className="min-h-dvh bg-ink pt-32 px-4 sm:px-6 lg:px-10">
-        <div className="max-w-[1400px] mx-auto">
+        <div className="max-w-350 mx-auto">
           <ProductHeroSkeleton />
         </div>
       </div>
@@ -182,7 +182,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
   return (
     <div className="min-h-dvh bg-ink">
       {/* Back link */}
-      <div className="pt-24 pb-0 px-4 sm:px-6 lg:px-10 max-w-[1400px] mx-auto">
+      <div className="pt-24 pb-0 px-4 sm:px-6 lg:px-10 max-w-350 mx-auto">
         <BackHome
           crumbs={[{ label: "Catalog", href: "/catalog" }, { label: product.name }]}
           className="mt-2"
@@ -191,7 +191,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
 
       {/* Product hero */}
       <section className="py-5 lg:py-6 px-4 sm:px-6 lg:px-10">
-        <div className="max-w-[1400px] mx-auto">
+        <div className="max-w-350 mx-auto">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-24 items-start">
             {/* Left: bottle + thumbnails */}
             <motion.div
@@ -205,7 +205,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
               {product.images.length > 1 && (
                 <div className="flex gap-3">
                   {product.images.slice(0, 4).map((img: string, i: number) => (
-                    <div key={i} className="w-16 h-16 rounded-xl overflow-hidden border border-bone/10 bg-bone/[0.04] flex-shrink-0 cursor-pointer hover:border-gold/60 transition-colors">
+                    <div key={i} className="w-16 h-16 rounded-xl overflow-hidden border border-bone/10 bg-bone/4 shrink-0 cursor-pointer hover:border-gold/60 transition-colors">
                       <Image src={img} alt={`${product.name} view ${i + 1}`} width={64} height={64} className="w-full h-full object-contain" />
                     </div>
                   ))}
@@ -291,7 +291,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
       {/* Related */}
       {(related === undefined || (relatedProducts && relatedProducts.length > 0)) && (
         <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-10 border-t border-bone/10">
-          <div className="max-w-[1400px] mx-auto">
+          <div className="max-w-350 mx-auto">
             <h2 className="font-display text-4xl md:text-5xl font-light text-bone mb-12 tracking-tight">You May Also Like</h2>
             {relatedProducts === undefined ? (
               <CollectionGridSkeleton count={4} />

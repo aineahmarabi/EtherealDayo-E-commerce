@@ -4,9 +4,9 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-md bg-white/[0.03]",
+        "relative overflow-hidden rounded-md bg-white/3",
         "before:absolute before:inset-0 before:-translate-x-full",
-        "before:bg-gradient-to-r before:from-transparent before:via-white/5 before:to-transparent",
+        "before:bg-linear-to-r before:from-transparent before:via-white/5 before:to-transparent",
         "before:animate-[shimmer_2s_infinite]",
         className
       )}
@@ -20,7 +20,7 @@ export function ProductCardSkeleton() {
   return (
     <div className="flex flex-col gap-4 p-0">
       {/* Image placeholder — bottle shape outline */}
-      <div className="aspect-[4/5] w-full flex flex-col items-center justify-center gap-1.5 bg-transparent">
+      <div className="aspect-4/5 w-full flex flex-col items-center justify-center gap-1.5 bg-transparent">
         <Skeleton className="w-10 h-5 rounded-md" />
         <Skeleton className="w-24 h-40 rounded-2xl" />
       </div>
@@ -52,8 +52,8 @@ export function CollectionGridSkeleton({ count = 8 }: { count?: number }) {
 // Brand card skeleton
 export function BrandCardSkeleton() {
   return (
-    <div className="flex flex-col gap-4 p-6 rounded-2xl border border-bordeaux-deep/30">
-      <Skeleton className="h-12 w-24 mx-auto" />
+    <div className="flex flex-col gap-3 p-4 rounded-2xl border border-bordeaux-deep/30">
+      <Skeleton className="h-12 w-12 mx-auto" />
       <Skeleton className="h-4 w-3/4 mx-auto" />
       <Skeleton className="h-3 w-full" />
       <Skeleton className="h-3 w-5/6" />
@@ -67,7 +67,7 @@ export function ProductHeroSkeleton() {
     <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
       {/* Bottle image area */}
       <div className="flex flex-col gap-4">
-        <div className="aspect-[4/5] w-full max-w-[360px] mx-auto flex flex-col items-center justify-center gap-2 bg-transparent">
+        <div className="aspect-4/5 w-full max-w-90 mx-auto flex flex-col items-center justify-center gap-2 bg-transparent">
           <Skeleton className="w-16 h-8 rounded-md" />
           <Skeleton className="w-36 h-60 rounded-3xl" />
         </div>
@@ -87,7 +87,7 @@ export function ProductHeroSkeleton() {
         </div>
         
         {/* Divider */}
-        <div className="h-[1px] bg-gold/10 w-full" />
+        <div className="h-px bg-gold/10 w-full" />
 
         {/* Variant Pill */}
         <Skeleton className="h-9 w-24 rounded-full" />
@@ -139,7 +139,7 @@ export function ProductHeroSkeleton() {
 export function WorldCardSkeleton() {
   return (
     <div className="flex flex-col gap-3">
-      <Skeleton className="aspect-[3/4] w-full rounded-xl" />
+      <Skeleton className="aspect-3/4 w-full rounded-xl" />
       <Skeleton className="h-4 w-24 mx-auto" />
     </div>
   );

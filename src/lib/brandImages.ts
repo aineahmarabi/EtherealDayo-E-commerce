@@ -11,6 +11,8 @@ export const BRAND_IMAGES: Record<string, string> = {
   "ard-al-zaafaran":  "/brands/ard-al-zaafaran.jpg",
   "maison-noir":      "/brands/maison-noir.jpg",
   "maisonnoirbrand":  "/brands/maison-noir.jpg",
+  "afnan":            "/brands/afnan.jpg",
+  "reef":             "/brands/reef.jpg",
 };
 
 export function getBrandImage(slug: string): string | null {

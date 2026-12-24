@@ -77,7 +77,7 @@ function StatItem({
         
         {/* Sparkline Graph Inline */}
         {!loading && data.length > 0 && (
-          <div className="w-16 h-6 ml-auto flex-shrink-0">
+          <div className="w-16 h-6 ml-auto shrink-0">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="w-full h-full overflow-visible">
               <path
                 d={path}
@@ -166,7 +166,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Stats Inline Container */}
-      <div className="grid grid-cols-2 lg:flex lg:flex-row bg-white/[0.02] border border-gold/10 rounded-xl shadow-sm overflow-hidden">
+      <div className="grid grid-cols-2 lg:flex lg:flex-row bg-white/2 border border-gold/10 rounded-xl shadow-sm overflow-hidden">
         <StatItem
           label="Revenue"
           value={metrics ? formatKES(metrics.revenue) : undefined}
@@ -227,7 +227,7 @@ export default function AdminDashboard() {
                   {recentOrders.map((order) => (
                     <tr key={order._id} className="hover:bg-bordeaux-deep/10 transition-colors">
                       <td className="px-3 sm:px-4 py-3 text-gold whitespace-nowrap">{order.number}</td>
-                      <td className="hidden sm:table-cell px-4 py-3 text-bone/70 truncate max-w-[120px]">{order.customerName}</td>
+                      <td className="hidden sm:table-cell px-4 py-3 text-bone/70 truncate max-w-30">{order.customerName}</td>
                       <td className="px-3 sm:px-4 py-3 text-right text-bone whitespace-nowrap">{formatKES(order.total)}</td>
                       <td className="px-3 sm:px-4 py-3 text-right">
                         <span className={`px-2 py-0.5 rounded-full text-[0.75rem] uppercase tracking-wider whitespace-nowrap ${
@@ -263,7 +263,7 @@ export default function AdminDashboard() {
               <ul className="divide-y divide-gold/5">
                 {recentInquiries.slice(0, 5).map((inq) => (
                   <li key={inq._id} className="px-4 py-3 flex items-start gap-3">
-                    {!inq.read && <span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 flex-shrink-0" />}
+                    {!inq.read && <span className="w-1.5 h-1.5 rounded-full bg-gold mt-1.5 shrink-0" />}
                     <div className={`flex-1 min-w-0 ${inq.read ? "pl-3.5" : ""}`}>
                       <p className="text-sm text-bone font-body truncate">{inq.name}</p>
                       <p className="text-xs text-muted-text font-body truncate">{inq.message.substring(0, 60)}…</p>
@@ -283,7 +283,7 @@ export default function AdminDashboard() {
           animate={{ opacity: 1, y: 0 }}
           className="flex items-start gap-3 p-5 rounded-xl border border-dusty-rose/30 bg-bordeaux/10"
         >
-          <AlertTriangle size={16} className="text-dusty-rose mt-0.5 flex-shrink-0" />
+          <AlertTriangle size={16} className="text-dusty-rose mt-0.5 shrink-0" />
           <div>
             <p className="text-sm text-bone font-body">
               <strong>{lowStock.length} variant{lowStock.length > 1 ? "s" : ""}</strong> at or below low-stock threshold.
