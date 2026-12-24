@@ -50,7 +50,7 @@ function ScentPyramid({
 
   return (
     <div className="flex flex-col gap-6">
-      {tiers.map(({ label, notes, delay }) => (
+      {tiers.filter((t) => t.notes.length > 0).map(({ label, notes, delay }) => (
         <motion.div
           key={label}
           initial={{ opacity: 0, x: -16 }}
@@ -160,6 +160,16 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
   const variants = (product as { variants?: Array<{ _id: string; size: string; concentration: string; price: number }> }).variants ?? [];
   const mainImage = product.images?.[0];
 
+  // Unconfirmed details are stored as "", "Unknown" or 0 and are not shown
+  const details = [product.family, product.perfumer !== "Unknown" && product.perfumer, product.year]
+    .filter(Boolean)
+    .join(" · ");
+  const meters = [
+    { label: "Sillage", value: product.sillage },
+    { label: "Longevity", value: product.longevity },
+    { label: "Intensity", value: product.intensity },
+  ].filter((m) => m.value > 0);
+
   // Related: same family or audience, exclude self
   const relatedProducts = related
     ?.filter(
@@ -219,7 +229,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                   {product.name}
                 </h1>
                 <p className="text-sm text-muted-text font-body uppercase tracking-[0.18em]">
-                  {product.family} · {product.perfumer} · {product.year}
+                  {details}
                 </p>
               </div>
 
@@ -241,7 +251,7 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
               {/* The Story / Description */}
               <div className="flex flex-col gap-2">
                 <span className="eyebrow">The Story</span>
-                <p className="text-lg text-bone/70 font-body leading-relaxed">
+                <p className="text-lg text-bone/70 font-body leading-relaxed whitespace-pre-line">
                   {product.story}
                 </p>
               </div>
@@ -262,14 +272,16 @@ export default function ProductPage({ params }: { params: Promise<{ slug: string
                 </div>
 
                 {/* Scent meters */}
-                <div className="flex flex-col gap-3">
-                  <span className="eyebrow">Performance</span>
+                {meters.length > 0 && (
                   <div className="flex flex-col gap-3">
-                    <ScentMeter label="Sillage" value={product.sillage} />
-                    <ScentMeter label="Longevity" value={product.longevity} />
-                    <ScentMeter label="Intensity" value={product.intensity} />
+                    <span className="eyebrow">Performance</span>
+                    <div className="flex flex-col gap-3">
+                      {meters.map((m) => (
+                        <ScentMeter key={m.label} label={m.label} value={m.value} />
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </motion.div>
           </div>
